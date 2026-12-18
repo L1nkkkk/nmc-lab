@@ -1,0 +1,158 @@
+{
+  "scope": "Static geometry diagnostic only. No HD certificate, texture, renderer, or latency test.",
+  "track": "fixed",
+  "samples_per_direction": 100000,
+  "seed": 101,
+  "reference_diagonal": 1.4142135623730951,
+  "double_area_epsilon": 2.0000000000000003e-14,
+  "reference": {
+    "vertices": 4,
+    "used_vertices": 4,
+    "unused_vertices": 0,
+    "triangles": 2,
+    "total_area": 1.0,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 5,
+    "vertex_connected_components": 1,
+    "euler_index": 1,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 4,
+    "boundary_length": 4.0,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "decoded": {
+    "vertices": 4,
+    "used_vertices": 4,
+    "unused_vertices": 0,
+    "triangles": 2,
+    "total_area": 1.0,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 5,
+    "vertex_connected_components": 1,
+    "euler_index": 1,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 4,
+    "boundary_length": 4.0,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "correspondence": {
+    "matched": true,
+    "ambiguous_duplicate_faces": false,
+    "index_winding_reversals": 0,
+    "index_winding_examples": [],
+    "vertices_exact_all": true,
+    "max_displacement_used": 0.0,
+    "max_displacement_all": 0.0,
+    "max_vertex_id": 0,
+    "max_displacement_ppm": 0.0,
+    "regular_surface_upper_ppm": 0.0,
+    "vertex_rms_ppm": 0.0,
+    "area_correspondence_rms_ppm": 0.0,
+    "normal_p99_area_deg": 0.0,
+    "normal_max_deg": 0.0,
+    "normal_ge90_count": 0,
+    "normal_ge90_examples": [],
+    "normal_ge90_ref_area_fraction": 0.0,
+    "new_degenerates": 0,
+    "new_degenerate_examples": [],
+    "new_degenerate_ref_area_fraction": 0.0,
+    "margin_unproved_faces": 0,
+    "margin_unproved_examples": [],
+    "new_intersection_pairs": 0,
+    "new_intersection_examples": []
+  },
+  "ref_to_dec": {
+    "mean_ppm": 2.4482834051747553e-11,
+    "rms_ppm": 4.0656992468501335e-11,
+    "p95_ppm": 8.777083671441752e-11,
+    "p99_ppm": 1.1102230246251565e-10,
+    "area_sample_max_ppm": 1.9626155733547188e-10,
+    "probe_and_sample_max_ppm": 1.9626155733547188e-10,
+    "witness_xyz": [
+      [
+        0.7787076621441134,
+        0.37690262997804996,
+        0.0
+      ],
+      [
+        0.7787076621441136,
+        0.37690262997805013,
+        0.0
+      ]
+    ],
+    "witness_target_face": 0,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "dec_to_ref": {
+    "mean_ppm": 2.462286765790538e-11,
+    "rms_ppm": 4.069041423742732e-11,
+    "p95_ppm": 8.777083671441752e-11,
+    "p99_ppm": 1.1102230246251565e-10,
+    "area_sample_max_ppm": 1.9626155733547188e-10,
+    "probe_and_sample_max_ppm": 1.9626155733547188e-10,
+    "witness_xyz": [
+      [
+        0.7830493794811921,
+        0.39503139273776505,
+        0.0
+      ],
+      [
+        0.7830493794811924,
+        0.3950313927377652,
+        0.0
+      ]
+    ],
+    "witness_target_face": 0,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "thresholds": [
+    {
+      "threshold_ppm": 100,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    },
+    {
+      "threshold_ppm": 500,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    },
+    {
+      "threshold_ppm": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    }
+  ],
+  "worst_direction_p99_ppm": 1.1102230246251565e-10,
+  "sampled_max_lower_estimate_ppm": 1.9626155733547188e-10,
+  "symmetric_area_rms_ppm": 4.067370678581681e-11,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "libigl": "2.6.3"
+  }
+}

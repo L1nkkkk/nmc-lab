@@ -1,0 +1,43 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.coverage
+build/
+dist/
+
+# Local sources, downloaded assets, checkpoints and experiment outputs
+/data/
+/artifacts/
+/runs/
+**/rerun/
+**/reproduced/
+**/ngf-reference/
+**/out/
+*.ply
+*.obj
+*.glb
+*.gltf
+*.fbx
+*.off
+*.npz
+*.bin
+*.qpos
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.tar.gz
+*.zip
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store

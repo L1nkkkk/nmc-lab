@@ -1,0 +1,158 @@
+{
+  "scope": "Static geometry diagnostic only. No HD certificate, texture, renderer, or latency test.",
+  "track": "fixed",
+  "samples_per_direction": 100000,
+  "seed": 17,
+  "reference_diagonal": 1.4142135623730951,
+  "double_area_epsilon": 2.0000000000000003e-14,
+  "reference": {
+    "vertices": 4,
+    "used_vertices": 4,
+    "unused_vertices": 0,
+    "triangles": 2,
+    "total_area": 1.0,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 5,
+    "vertex_connected_components": 1,
+    "euler_index": 1,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 4,
+    "boundary_length": 4.0,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "decoded": {
+    "vertices": 4,
+    "used_vertices": 4,
+    "unused_vertices": 0,
+    "triangles": 2,
+    "total_area": 1.0,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 5,
+    "vertex_connected_components": 1,
+    "euler_index": 1,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 4,
+    "boundary_length": 4.0,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "correspondence": {
+    "matched": true,
+    "ambiguous_duplicate_faces": false,
+    "index_winding_reversals": 0,
+    "index_winding_examples": [],
+    "vertices_exact_all": false,
+    "max_displacement_used": 0.001,
+    "max_displacement_all": 0.001,
+    "max_vertex_id": 0,
+    "max_displacement_ppm": 707.1067811865476,
+    "regular_surface_upper_ppm": 707.1067811865476,
+    "vertex_rms_ppm": 707.1067811865476,
+    "area_correspondence_rms_ppm": 707.1067811865476,
+    "normal_p99_area_deg": 0.0,
+    "normal_max_deg": 0.0,
+    "normal_ge90_count": 0,
+    "normal_ge90_examples": [],
+    "normal_ge90_ref_area_fraction": 0.0,
+    "new_degenerates": 0,
+    "new_degenerate_examples": [],
+    "new_degenerate_ref_area_fraction": 0.0,
+    "margin_unproved_faces": 0,
+    "margin_unproved_examples": [],
+    "new_intersection_pairs": 0,
+    "new_intersection_examples": []
+  },
+  "ref_to_dec": {
+    "mean_ppm": 707.1067811865476,
+    "rms_ppm": 707.1067811865476,
+    "p95_ppm": 707.1067811865476,
+    "p99_ppm": 707.1067811865476,
+    "area_sample_max_ppm": 707.1067811865476,
+    "probe_and_sample_max_ppm": 707.1067811865474,
+    "witness_xyz": [
+      [
+        0.5738863884261685,
+        0.7376355777027496,
+        0.0
+      ],
+      [
+        0.5738863884261685,
+        0.7376355777027496,
+        0.001
+      ]
+    ],
+    "witness_target_face": 1,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "dec_to_ref": {
+    "mean_ppm": 707.1067811865476,
+    "rms_ppm": 707.1067811865476,
+    "p95_ppm": 707.1067811865476,
+    "p99_ppm": 707.1067811865477,
+    "area_sample_max_ppm": 707.1067811865477,
+    "probe_and_sample_max_ppm": 707.1067811865477,
+    "witness_xyz": [
+      [
+        0.5720561752911602,
+        0.07652847508129558,
+        0.0010000000000000002
+      ],
+      [
+        0.5720561752911602,
+        0.07652847508129557,
+        0.0
+      ]
+    ],
+    "witness_target_face": 0,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "thresholds": [
+    {
+      "threshold_ppm": 100,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f_score": 0.0
+    },
+    {
+      "threshold_ppm": 500,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f_score": 0.0
+    },
+    {
+      "threshold_ppm": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    }
+  ],
+  "worst_direction_p99_ppm": 707.1067811865477,
+  "sampled_max_lower_estimate_ppm": 707.1067811865477,
+  "symmetric_area_rms_ppm": 707.1067811865474,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "libigl": "2.6.3"
+  }
+}

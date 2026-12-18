@@ -1,0 +1,51 @@
+﻿report_page,source,url
+1,NGF 主文 §4.4,https://cseweb.ucsd.edu/~ravir/venkatsig.pdf#page=8
+1,NGF 补充图 2,https://cseweb.ucsd.edu/~ravir/venkatsig_supp.pdf#page=2
+1,Nanite 两种表示,https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf#page=129
+1,NVIDIA 连续 LOD,https://github.com/nvpro-samples/vk_lod_clusters
+1,项目背景,https://github.com/L1nkkkk/ntc_learning/blob/pc/pc/README.md
+2,NGF 正文 §3 与表 3,https://cseweb.ucsd.edu/~ravir/venkatsig.pdf#page=6
+2,补充图 1/2,https://cseweb.ucsd.edu/~ravir/venkatsig_supp.pdf
+2,作者跑分,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/README.md#rasterization
+2,网络定义,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/source/ngf.py#L12-L55
+2,Task Shader,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/rasterizer/shaders/ngf.task
+2,Mesh Shader,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/rasterizer/shaders/ngf.mesh
+2,UI 计时,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/rasterizer/main.cpp#L38-L80
+3,QNDF 表 6,https://arxiv.org/pdf/2504.01027#page=9
+3,分层曲面表 II,https://arxiv.org/pdf/2512.15985#page=4
+3,NeCGS 表 1,https://openaccess.thecvf.com/content/ICCV2025/papers/Ren_Neural_Compression_for_3D_Geometry_Sets_ICCV_2025_paper.pdf#page=7
+3,OctMesh 表 IV,https://arxiv.org/pdf/2610.04281#page=12
+3,DJM 表 2,https://arxiv.org/pdf/2606.22880#page=8
+3,RTF2Mesh 摘要,https://pubmed.ncbi.nlm.nih.gov/42340894/
+3,SIR-SNC,https://openreview.net/forum?id=AzsN1qdLwv
+3,开源实现,https://github.com/yydlmzyz1/SIR-SNC
+3,几何图与 OT,https://arxiv.org/pdf/2511.18679
+4,Kuth 论文与表 2,https://arxiv.org/pdf/2404.06359#page=7
+4,GPUOpen 解读,https://gpuopen.com/learn/mesh_shaders/mesh_shaders-meshlet_compression
+4,HLSL 代码,https://github.com/Bloodwyn/compressed-meshlet-paper
+4,2025 后续论文,https://doi.org/10.1016/j.cag.2025.104292
+4,Nanite 第 143 页,https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf#page=143
+4,NVIDIA LOD,https://github.com/nvpro-samples/vk_lod_clusters
+4,微网格论文,https://research.nvidia.com/publication/2023-08_micro-mesh-construction
+4,细分示例,https://github.com/nvpro-samples/vk_tessellated_clusters
+4,DMM 状态,https://github.com/NVIDIAGameWorks/Displacement-MicroMap-Toolkit
+4,DGF 表 5,https://gpuopen.com/download/publications/DGF.pdf#page=12
+4,DGF SDK,https://github.com/GPUOpen-LibrariesAndSDKs/DGF-SDK
+4,meshoptimizer,https://github.com/zeux/meshoptimizer
+5,五份模型,https://github.com/iveevi/ngf/tree/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/resources/models
+5,文件布局,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/rasterizer/io.cpp
+5,上传前展开,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/rasterizer/main.cpp#L137-L218
+5,推理公式,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/source/ngf.py#L12-L55
+5,着色器,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/rasterizer/shaders/ngf.mesh
+6,GATE 表 1,https://gpuopen.com/download/GATE.pdf#page=4
+6,TexF / 3DNTC §IV,https://arxiv.org/pdf/2609.23606#page=11
+6,DJM 一维位移,https://arxiv.org/pdf/2606.22880#page=8
+6,动态细分与位移,https://github.com/nvpro-samples/vk_tessellated_clusters
+6,NGF 插值实现,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/source/ngf.py
+7,Vulkan 时间戳,https://docs.vulkan.org/samples/latest/samples/api/timestamp_queries/README.html
+7,Mesh Shader 扩展,https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_mesh_shader.html
+7,meshoptimizer,https://github.com/zeux/meshoptimizer
+7,GPU 解码示例,https://github.com/zeux/meshoptimizer/blob/master/demo/meshletdec.slang
+7,GTS HLSL,https://github.com/Bloodwyn/compressed-meshlet-paper
+7,Vulkan LOD,https://github.com/nvpro-samples/vk_lod_clusters
+7,原项目 PC 线,https://github.com/L1nkkkk/ntc_learning/blob/pc/pc/README.md

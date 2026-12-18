@@ -1,0 +1,170 @@
+{
+  "identity": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 7.850462293418876e-11,
+      "upper_ppm": 7.850462293418876e-11,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 7.850462293418876e-11,
+      "upper_ppm": 7.850462293418876e-11,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 7.850462293418876e-11,
+    "upper_ppm": 7.850462293418876e-11,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  },
+  "winding": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 7.850462293418876e-11,
+      "upper_ppm": 7.850462293418876e-11,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 7.850462293418876e-11,
+      "upper_ppm": 7.850462293418876e-11,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 7.850462293418876e-11,
+    "upper_ppm": 7.850462293418876e-11,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  },
+  "translate": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 707.1067811865476,
+      "upper_ppm": 707.1067811865476,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 707.1067811865476,
+      "upper_ppm": 707.1067811865476,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 707.1067811865476,
+    "upper_ppm": 707.1067811865476,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  },
+  "reconnect": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 99463.50741101592,
+      "upper_ppm": 99468.8531507535,
+      "rounds": 15,
+      "patches": 178,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 99381.34430378738,
+      "upper_ppm": 99381.34430378738,
+      "rounds": 6,
+      "patches": 90,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 99463.50741101592,
+    "upper_ppm": 99468.8531507535,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  },
+  "sliver_flip": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 99.9999995,
+      "upper_ppm": 99.9999995,
+      "rounds": 1,
+      "patches": 1,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 99.9999995,
+      "upper_ppm": 99.9999995,
+      "rounds": 1,
+      "patches": 1,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 99.9999995,
+    "upper_ppm": 99.9999995,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  },
+  "extra_piece": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 7.850462293418876e-11,
+      "upper_ppm": 7.850462293418876e-11,
+      "rounds": 1,
+      "patches": 2,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 70710.67811865475,
+      "upper_ppm": 70714.19770668507,
+      "rounds": 2,
+      "patches": 7,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 70710.67811865475,
+    "upper_ppm": 70714.19770668507,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  },
+  "one_hole": {
+    "scope": "Empirical float64 bracket; no formal rounding guarantee. Regular triangles only.",
+    "gap_ppm": 10.0,
+    "budget_per_direction": 300000,
+    "ref_to_dec": {
+      "lower_ppm": 10351.562500000067,
+      "upper_ppm": 10358.41868726773,
+      "rounds": 9,
+      "patches": 912,
+      "tolerance_reached": true
+    },
+    "dec_to_ref": {
+      "lower_ppm": 1.1102230246251565e-10,
+      "upper_ppm": 1.1102230246251565e-10,
+      "rounds": 1,
+      "patches": 799,
+      "tolerance_reached": true
+    },
+    "lower_ppm": 10351.562500000067,
+    "upper_ppm": 10358.41868726773,
+    "tolerance_reached": true,
+    "omitted_ref": 0,
+    "omitted_dec": 0
+  }
+}

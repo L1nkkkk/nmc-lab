@@ -1,0 +1,1 @@
+-r benchmarks/fidelity/requirements.txt

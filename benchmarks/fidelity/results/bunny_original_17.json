@@ -1,0 +1,158 @@
+{
+  "scope": "Static geometry diagnostic only. No HD certificate, texture, renderer, or latency test.",
+  "track": "fixed",
+  "samples_per_direction": 100000,
+  "seed": 17,
+  "reference_diagonal": 0.2502460501821433,
+  "double_area_epsilon": 6.262308563176378e-16,
+  "reference": {
+    "vertices": 35947,
+    "used_vertices": 34834,
+    "unused_vertices": 1113,
+    "triangles": 69451,
+    "total_area": 0.05712878341909942,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 104288,
+    "vertex_connected_components": 1,
+    "euler_index": -3,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 223,
+    "boundary_length": 0.3395477977157433,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "decoded": {
+    "vertices": 35947,
+    "used_vertices": 34834,
+    "unused_vertices": 1113,
+    "triangles": 69451,
+    "total_area": 0.05712878341909942,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 104288,
+    "vertex_connected_components": 1,
+    "euler_index": -3,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 223,
+    "boundary_length": 0.3395477977157433,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "correspondence": {
+    "matched": true,
+    "ambiguous_duplicate_faces": false,
+    "index_winding_reversals": 0,
+    "index_winding_examples": [],
+    "vertices_exact_all": true,
+    "max_displacement_used": 0.0,
+    "max_displacement_all": 0.0,
+    "max_vertex_id": 0,
+    "max_displacement_ppm": 0.0,
+    "regular_surface_upper_ppm": 0.0,
+    "vertex_rms_ppm": 0.0,
+    "area_correspondence_rms_ppm": 0.0,
+    "normal_p99_area_deg": 0.0,
+    "normal_max_deg": 0.0,
+    "normal_ge90_count": 0,
+    "normal_ge90_examples": [],
+    "normal_ge90_ref_area_fraction": 0.0,
+    "new_degenerates": 0,
+    "new_degenerate_examples": [],
+    "new_degenerate_ref_area_fraction": 0.0,
+    "margin_unproved_faces": 0,
+    "margin_unproved_examples": [],
+    "new_intersection_pairs": 0,
+    "new_intersection_examples": []
+  },
+  "ref_to_dec": {
+    "mean_ppm": 1.9587954774735994e-11,
+    "rms_ppm": 3.3188780394935184e-11,
+    "p95_ppm": 6.353348340718687e-11,
+    "p99_ppm": 1.1620269070076547e-10,
+    "area_sample_max_ppm": 2.2355258394959287e-10,
+    "probe_and_sample_max_ppm": 2.2355258394959287e-10,
+    "witness_xyz": [
+      [
+        -0.012641324072826199,
+        0.1296516439973236,
+        0.014038769230058177
+      ],
+      [
+        -0.012641324072826192,
+        0.12965164399732354,
+        0.014038769230058177
+      ]
+    ],
+    "witness_target_face": 4080,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "dec_to_ref": {
+    "mean_ppm": 1.973202967609567e-11,
+    "rms_ppm": 3.35773843672828e-11,
+    "p95_ppm": 6.353348340718687e-11,
+    "p99_ppm": 1.1764115189387897e-10,
+    "area_sample_max_ppm": 2.2355258394959287e-10,
+    "probe_and_sample_max_ppm": 2.2355258394959287e-10,
+    "witness_xyz": [
+      [
+        -0.07326409674053294,
+        0.171204384123749,
+        -0.031485533722947594
+      ],
+      [
+        -0.07326409674053294,
+        0.17120438412374894,
+        -0.0314855337229476
+      ]
+    ],
+    "witness_target_face": 9865,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "thresholds": [
+    {
+      "threshold_ppm": 100,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    },
+    {
+      "threshold_ppm": 500,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    },
+    {
+      "threshold_ppm": 1000,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f_score": 1.0
+    }
+  ],
+  "worst_direction_p99_ppm": 1.1764115189387897e-10,
+  "sampled_max_lower_estimate_ppm": 2.2355258394959287e-10,
+  "symmetric_area_rms_ppm": 3.3383647831322155e-11,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "libigl": "2.6.3"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Static geometry diagnostic only. No HD certificate, texture, renderer, or latency test.",
+  "track": "surface",
+  "samples_per_direction": 100000,
+  "seed": 101,
+  "reference_diagonal": 1.4142135623730951,
+  "double_area_epsilon": 2.0000000000000003e-14,
+  "reference": {
+    "vertices": 441,
+    "used_vertices": 441,
+    "unused_vertices": 0,
+    "triangles": 800,
+    "total_area": 1.0,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 1240,
+    "vertex_connected_components": 1,
+    "euler_index": 1,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 80,
+    "boundary_length": 4.0,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "decoded": {
+    "vertices": 441,
+    "used_vertices": 441,
+    "unused_vertices": 0,
+    "triangles": 799,
+    "total_area": 0.99875,
+    "degenerate": 0,
+    "duplicate_index_faces": 0,
+    "edges": 1240,
+    "vertex_connected_components": 1,
+    "euler_index": 0,
+    "nonmanifold_edges": 0,
+    "disconnected_vertex_fans": 0,
+    "boundary_edges": 83,
+    "boundary_length": 4.170710678118654,
+    "winding_conflict_edges": 0,
+    "intersection_pairs": 0,
+    "degenerate_examples": [],
+    "intersection_examples": []
+  },
+  "correspondence": null,
+  "ref_to_dec": {
+    "mean_ppm": 4.093773925150118,
+    "rms_ppm": 140.05418874786946,
+    "p95_ppm": 4.906538933386797e-12,
+    "p99_ppm": 7.850462293418875e-11,
+    "area_sample_max_ppm": 8459.658245421497,
+    "probe_and_sample_max_ppm": 8459.658245421497,
+    "witness_xyz": [
+      [
+        0.535046247293269,
+        0.518126930802426,
+        0.0
+      ],
+      [
+        0.5265865890478475,
+        0.5265865890478475,
+        0.0
+      ]
+    ],
+    "witness_target_face": 609,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      0.9987,
+      0.9988,
+      0.99894
+    ]
+  },
+  "dec_to_ref": {
+    "mean_ppm": 1.4894653069461178e-12,
+    "rms_ppm": 8.785784937175635e-12,
+    "p95_ppm": 4.906538933386797e-12,
+    "p99_ppm": 3.9252311467094374e-11,
+    "area_sample_max_ppm": 7.91155630660524e-11,
+    "probe_and_sample_max_ppm": 7.91155630660524e-11,
+    "witness_xyz": [
+      [
+        0.8366415995258766,
+        0.08521976828031792,
+        0.0
+      ],
+      [
+        0.8366415995258765,
+        0.08521976828031791,
+        0.0
+      ]
+    ],
+    "witness_target_face": 36,
+    "normal_p99_deg": 0.0,
+    "normal_ge90_sample_fraction": 0.0,
+    "coverage": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "thresholds": [
+    {
+      "threshold_ppm": 100,
+      "precision": 1.0,
+      "recall": 0.9987,
+      "f_score": 0.9993495772251965
+    },
+    {
+      "threshold_ppm": 500,
+      "precision": 1.0,
+      "recall": 0.9988,
+      "f_score": 0.9993996397838703
+    },
+    {
+      "threshold_ppm": 1000,
+      "precision": 1.0,
+      "recall": 0.99894,
+      "f_score": 0.999469718951044
+    }
+  ],
+  "worst_direction_p99_ppm": 7.850462293418875e-11,
+  "sampled_max_lower_estimate_ppm": 8459.658245421497,
+  "symmetric_area_rms_ppm": 99.03326659719914,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "libigl": "2.6.3"
+  }
+}

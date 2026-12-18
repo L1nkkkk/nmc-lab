@@ -1,0 +1,25 @@
+work,scope,hardware,workload,time_ms,source
+NGF,PyTorch mesh extraction,RTX 2080 Ti,1000 patches k4,0.51,https://cseweb.ucsd.edu/~ravir/venkatsig.pdf#page=8
+NGF,PyTorch mesh extraction,RTX 2080 Ti,1000 patches k8,1.97,https://cseweb.ucsd.edu/~ravir/venkatsig.pdf#page=8
+NGF,PyTorch mesh extraction,RTX 2080 Ti,1000 patches k16,8.14,https://cseweb.ucsd.edu/~ravir/venkatsig.pdf#page=8
+NGF,Vulkan demo frame,unspecified in supplement,1000 patches k8,2.5,https://cseweb.ucsd.edu/~ravir/venkatsig_supp.pdf#page=2
+NGF,Vulkan demo frame,unspecified in supplement,1000 patches k15,8.5,https://cseweb.ucsd.edu/~ravir/venkatsig_supp.pdf#page=2
+NGF,Vulkan demo frame,unspecified in supplement,1000 patches k22,15,https://cseweb.ucsd.edu/~ravir/venkatsig_supp.pdf#page=2
+NGF,Vulkan demo frame,unspecified in supplement,1000 patches k29,32,https://cseweb.ucsd.edu/~ravir/venkatsig_supp.pdf#page=2
+NGF,README rasterizer frame,RTX 4090,1000 patches k unknown,0.8,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/README.md
+NGF,README rasterizer frame,RTX 3060 Mobile,1000 patches k unknown,4,https://github.com/iveevi/ngf/blob/1cfe0b8a8f2381b65d7ee354337e1b38d6a982dc/README.md
+Kuth GTS,decode and draw,RX 7900 XTX,Rock 15.5M triangles 500x500,0.59,https://arxiv.org/pdf/2404.06359
+DGF reference,software ray traversal,RX 7900 XT,Crytek Sponza 1080p 3 spp,14.30,https://gpuopen.com/download/publications/DGF.pdf#page=12
+DGF b16,software ray traversal,RX 7900 XT,Crytek Sponza 1080p 3 spp,34.09,https://gpuopen.com/download/publications/DGF.pdf#page=12
+QNDF,whole mesh decode,GTX 1080 Ti,Ganesha s2,270,https://arxiv.org/pdf/2504.01027#page=9
+QNDF,whole mesh decode,GTX 1080 Ti,Ganesha s3,800,https://arxiv.org/pdf/2504.01027#page=9
+Hierarchical Neural Surfaces,whole mesh decode,RTX 2070,level 8 icosphere 50KB,230,https://arxiv.org/pdf/2512.15985#page=4
+Hierarchical Neural Surfaces,whole mesh decode,RTX 2070,level 8 icosphere 260KB,440,https://arxiv.org/pdf/2512.15985#page=4
+NeCGS,decompress one model,RTX 3090 system,Table 1,98.95,https://openaccess.thecvf.com/content/ICCV2025/papers/Ren_Neural_Compression_for_3D_Geometry_Sets_ICCV_2025_paper.pdf#page=7
+OctMesh,asset frame decode except face selection,dual RTX 5090 D server,288 frames mean,1579,https://arxiv.org/pdf/2610.04281#page=12
+GATE,neural AO inference,RX 9070 XT,Bistro exterior 1080p,0.70,https://gpuopen.com/download/GATE.pdf#page=4
+Hash-grid in GATE,neural AO inference,RX 9070 XT,Bistro exterior 1080p,2.05,https://gpuopen.com/download/GATE.pdf#page=4
+3DNTC,attribute decoding,RTX A6000,MPEG 2048x2048,6.5,https://arxiv.org/pdf/2609.23606#page=11
+3DNTC,attribute decoding,RTX A6000,AOM 2048x2048,15.8,https://arxiv.org/pdf/2609.23606#page=11
+3DNTC,whole frame,RTX A6000,MPEG 2048x2048,10.8,https://arxiv.org/pdf/2609.23606#page=11
+3DNTC,whole frame,RTX A6000,AOM 2048x2048,23.1,https://arxiv.org/pdf/2609.23606#page=11

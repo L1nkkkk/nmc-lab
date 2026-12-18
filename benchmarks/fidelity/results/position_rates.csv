@@ -1,0 +1,6 @@
+case,bits_per_axis,position_stream_bytes
+bunny_Q08,8,107901
+bunny_Q10,10,134862
+bunny_Q12,12,161822
+bunny_Q14,14,188782
+bunny_Q16,16,215742
