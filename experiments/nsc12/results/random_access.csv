@@ -1,0 +1,13 @@
+asset,vertices,page_size,n_pages,target_frac,target_pages,global_mpara_touched_pages,global_mpara_page_amp,global_mpara_vert_frac_needed,bounded_mpara_touched_pages,bounded_mpara_page_amp,local_aabb_page_amp
+rock,7914,256,31,0.1,3,13,4.333,0.3606,3,1.0,1.0
+rock,7914,256,31,0.25,8,24,3.0,0.6266,8,1.0,1.0
+BoomBox,3575,256,14,0.1,1,2,2.0,0.0792,1,1.0,1.0
+BoomBox,3575,256,14,0.25,4,8,2.0,0.4503,4,1.0,1.0
+Corset,11505,256,45,0.1,4,9,2.25,0.1328,4,1.0,1.0
+Corset,11505,256,45,0.25,11,20,1.818,0.3212,11,1.0,1.0
+DamagedHelmet,14556,256,57,0.1,6,12,2.0,0.1205,6,1.0,1.0
+DamagedHelmet,14556,256,57,0.25,14,28,2.0,0.276,14,1.0,1.0
+AntiqueCamera,21178,256,83,0.1,8,14,1.75,0.1016,8,1.0,1.0
+AntiqueCamera,21178,256,83,0.25,21,33,1.571,0.2646,21,1.0,1.0
+DragonAttenuation,139379,256,545,0.1,54,239,4.426,0.211,54,1.0,1.0
+DragonAttenuation,139379,256,545,0.25,136,369,2.713,0.3745,136,1.0,1.0

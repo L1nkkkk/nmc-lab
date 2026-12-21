@@ -1,0 +1,13 @@
+round,asset,vertices,pages,upload_alloc_ms,compute_plus_draw_ms,total_page_swap_ms,vram_used_MiB,temp_C
+0,Corset,11505,45,0.326,0.684,1.01,4065,44
+0,DragonAttenuation,139379,545,1.665,1.0,2.665,4072,44
+0,ABeautifulGame,944100,3688,8.024,4.636,12.659,4111,44
+1,Corset,11505,45,0.2,0.624,0.824,4104,44
+1,DragonAttenuation,139379,545,1.472,1.046,2.519,4111,44
+1,ABeautifulGame,944100,3688,7.239,4.262,11.501,4113,44
+2,Corset,11505,45,0.21,1.096,1.306,4233,44
+2,DragonAttenuation,139379,545,1.343,1.265,2.608,4240,44
+2,ABeautifulGame,944100,3688,6.965,3.559,10.524,4240,44
+3,Corset,11505,45,0.255,0.732,0.988,4233,44
+3,DragonAttenuation,139379,545,1.097,1.068,2.165,4240,44
+3,ABeautifulGame,944100,3688,7.387,3.723,11.11,4240,44

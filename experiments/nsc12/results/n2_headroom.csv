@@ -1,0 +1,14 @@
+asset,split,best_dev_fixed_tag,best_fixed_B,oracle_best_tag,oracle_best_B,headroom_B,headroom_pct
+rock,dev,pathB_raw_planes_zstd,92222,pathA_gate_sg16_zstd,89528,2694,2.921
+BoomBox,dev,pathB_raw_planes_zstd,24245,pathB_raw_planes_zstd,24245,0,0.0
+Corset,dev,pathB_raw_planes_zstd,60588,pathB_raw_planes_zstd,60588,0,0.0
+foil,unseen,pathB_raw_planes_zstd,6386,mo_raw_zstd,6311,75,1.174
+DamagedHelmet,unseen,pathB_raw_planes_zstd,68403,pathB_raw_planes_zstd,68403,0,0.0
+Lantern,unseen,pathB_raw_planes_zstd,20181,pathB_raw_planes_zstd,20181,0,0.0
+WaterBottle,unseen,pathB_raw_planes_zstd,15739,pathB_raw_planes_zstd,15739,0,0.0
+AntiqueCamera,unseen,pathB_raw_planes_zstd,98145,pathB_raw_planes_zstd,98145,0,0.0
+Avocado,unseen,pathB_raw_planes_zstd,3372,cmp_gate_sg16,3200,172,5.101
+DragonAttenuation,unseen,pathB_raw_planes_zstd,1348859,pathB_raw_planes_zstd,1348859,0,0.0
+ABeautifulGame,unseen,pathB_raw_planes_zstd,2610259,pathB_raw_planes_zstd,2610259,0,0.0
+Fox,unseen,pathB_raw_planes_zstd,10408,pathB_raw_planes_zstd,10408,0,0.0
+CesiumMan,unseen,pathB_raw_planes_zstd,30291,outsplit_gate_sg16_zlib6,29711,580,1.915

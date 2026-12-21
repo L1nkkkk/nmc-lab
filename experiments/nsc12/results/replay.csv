@@ -1,0 +1,8 @@
+asset,category,file_name,bytes,sha256,decode_ms,exact_q16,exact_topology,clean_dir
+Corset,traditional_mo_gate_f_zstd,Corset__mo_gate_f_zstd.ns12,76273,3e31b9cc5f644cd85888c964,107.95,True,True,<TEMP>\nsc12_clean_replay_uxx1bh22
+DamagedHelmet,traditional_mo_gate_f_zstd,DamagedHelmet__mo_gate_f_zstd.ns12,85424,8a8f9adc2ff6c754fbdf815a,93.24,True,True,<TEMP>\nsc12_clean_replay_uxx1bh22
+Corset,new_bmp_B256_L8,Corset__bmp_B256_L8.ns12,130112,f8f65fc29826bd06f5f899e5,173.09,True,True,<TEMP>\nsc12_clean_replay_uxx1bh22
+DragonAttenuation,new_bmp_B256_L8,DragonAttenuation__bmp_B256_L8.ns12,2070363,ed6bb85e0e05e4922c7a3ee6,1725.94,True,True,<TEMP>\nsc12_clean_replay_uxx1bh22
+Corset,neural_N1_cross_h32l2_f2,Corset__N1_cross_h32l2_f2.ns12,71579,08d5a120d4c43ee8f2de72be,2083.1,True,True,<TEMP>\nsc12_clean_replay_uxx1bh22
+DamagedHelmet,neural_N1_cross_h32l2_f2,DamagedHelmet__N1_cross_h32l2_f2.ns12,79430,58c6bb0872f1ad913752ee59,2439.16,True,True,<TEMP>\nsc12_clean_replay_uxx1bh22
+regression_suite,fixed_index_cyclic_F_prime,test_nsc12.py,0,unittest_4_ok,2188.46,True,True,isolated_test_runner

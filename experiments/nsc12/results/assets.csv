@@ -1,0 +1,25 @@
+name,split,family,source,file_bytes,sha256,vertices,faces,primitives,instances,has_nrm,has_uv,has_tan,has_skin,neg_scale,tex_raw_B,border_edges,nonman_edges,q16_p99_ppm,q16_angle_deg,q16_flips,q16_new_deg
+rock,dev,organic_scan,PolyHaven CC0 (rock_07),471915,efcc2dcaa133ff8a,7914,14844,1,1,True,True,False,False,False,1712173,972,0,6.897,0.0188,0,0
+BoomBox,dev,hard_surface,Khronos glTF-Sample-Assets,10614184,f8b918445ebdd006,3575,6036,1,1,True,True,True,False,False,10404597,1092,0,6.671,0.012,0,0
+Corset,dev,cloth_thin,Khronos glTF-Sample-Assets,13491364,9582c0dc0dee813b,11505,18324,1,1,True,True,True,False,False,12827578,4522,0,6.74,0.0115,0,0
+foil,unseen,thin_sheet,NMC-Lab synthetic dual-layer,70704,deterministic_fo,2048,3844,1,1,False,True,False,False,False,0,248,0,6.963,0.0043,0,0
+DamagedHelmet,unseen,hard_surface,Khronos glTF-Sample-Assets,3773916,a1e3b04de97b11de,14556,15452,1,1,True,True,False,False,False,3213224,11860,0,6.814,0.0158,0,0
+Lantern,unseen,hard_surface_multi,Khronos glTF-Sample-Assets,9564264,a79458c4b02d6951,4145,5394,3,3,True,True,True,False,False,9329347,2598,0,7.224,0.0099,0,5
+WaterBottle,unseen,hard_surface,Khronos glTF-Sample-Assets,8966700,b337e526fd6a1620,2549,4510,1,1,True,True,True,False,False,8815517,582,0,7.245,0.0083,0,0
+AntiqueCamera,unseen,mechanical_multi,Khronos glTF-Sample-Assets,17540348,ae89695479ad997f,21178,20066,2,2,True,True,False,False,False,16738577,19552,0,7.098,0.0117,0,17
+Avocado,unseen,organic_scan,Khronos glTF-Sample-Assets,8110040,ccc9c3ce56423720,406,682,1,1,True,True,True,False,False,8084902,124,0,6.965,0.004,0,0
+DragonAttenuation,unseen,highpoly_sculpt,Khronos glTF-Sample-Assets,6401616,ec97df715d4207c0,139379,134995,2,2,True,True,False,False,False,580659,104623,0,6.859,0.0535,0,0
+ABeautifulGame,unseen,highpoly_scene,Khronos glTF-Sample-Assets,42977928,bd7133b4b322aae9,944100,1499072,49,49,True,True,True,False,False,18930095,279738,308,7.068,0.0896,591,8
+Fox,unseen,rigged_character,Khronos glTF-Sample-Assets,162852,d97044e701822bac,1728,576,1,1,False,True,False,True,False,26764,1728,0,7.195,0.0061,0,0
+CesiumMan,unseen,rigged_character,Khronos glTF-Sample-Assets,438044,b7001eaeea8254bd,3273,4672,1,1,True,True,False,True,False,157013,1894,0,7.132,0.0141,0,0
+stress_thin_double_sheet,stress,synthetic_stress,synthetic,12720,synthetic,288,484,1,1,False,False,False,False,False,0,88,0,6.929,0.0,0,0
+stress_coincident_attrs,stress,synthetic_stress,synthetic,432,synthetic,24,12,1,1,True,True,False,False,False,0,24,0,0.0,0.0,0,0
+stress_near_coincident,stress,synthetic_stress,synthetic,12720,synthetic,288,484,1,1,False,False,False,False,False,0,88,0,7.17,0.0,0,0
+stress_dup_tris,stress,synthetic_stress,synthetic,6480,synthetic,144,252,1,1,False,False,False,False,False,0,38,15,6.929,0.0,0,0
+stress_isolated_verts,stress,synthetic_stress,synthetic,6816,synthetic,163,242,1,1,False,False,False,False,False,0,44,0,5.753,0.0,0,0
+stress_multi_island,stress,synthetic_stress,synthetic,4200,synthetic,112,126,1,1,False,False,False,False,False,0,84,0,6.888,0.0023,0,0
+stress_long_strip,stress,synthetic_stress,synthetic,7176,synthetic,200,198,1,1,False,False,False,False,False,0,200,0,7.438,0.0002,0,0
+stress_extreme_range,stress,synthetic_stress,synthetic,6360,synthetic,144,242,1,1,False,False,False,False,False,0,44,0,6.958,0.0,0,0
+stress_const_axis_tail3,stress,synthetic_stress,synthetic,2796,synthetic,67,99,1,1,False,False,False,False,False,0,31,0,7.149,0.0,0,0
+stress_nonmanifold_edge,stress,synthetic_stress,synthetic,96,synthetic,5,3,1,1,False,False,False,False,False,0,6,1,6.935,0.0,0,0
+stress_self_intersecting,stress,synthetic_stress,synthetic,96,synthetic,6,2,1,1,False,False,False,False,False,0,6,0,5.633,0.0,0,0
