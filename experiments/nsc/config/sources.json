@@ -1,0 +1,97 @@
+{
+  "BoomBox.glb": {
+    "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/BoomBox/glTF-Binary/BoomBox.glb",
+    "sha256": "f8b918445ebdd006768232205a62f5182d2208ca57f84c6ccc084943c0bc8f15",
+    "size": 10614184
+  },
+  "Corset.glb": {
+    "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Corset/glTF-Binary/Corset.glb",
+    "sha256": "9582c0dc0dee813be77f60e6ddf7213987c7e11497bf3cc66fd7b18957ae0d26",
+    "size": 13491364
+  },
+  "rock_07/rock_07.bin": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_07/rock_07.bin",
+    "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e",
+    "size": 468936
+  },
+  "rock_07/rock_07.gltf": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_07/rock_07_1k.gltf",
+    "sha256": "efcc2dcaa133ff8ad5c865dc2135772e8f5dbc83fa38db2ee2cf25382436b6e6",
+    "size": 2979
+  },
+  "rock_07/textures/rock_07_arm_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_arm_1k.jpg",
+    "sha256": "1ed76e9a8542c76bdc6b7b018720ae1f52cd75d9f5ae719f613de3f5032cf4da",
+    "size": 309735
+  },
+  "rock_07/textures/rock_07_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_diff_1k.jpg",
+    "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8",
+    "size": 635452
+  },
+  "rock_07/textures/rock_07_nor_gl_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_07/rock_07_nor_gl_1k.jpg",
+    "sha256": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d",
+    "size": 766986
+  },
+  "source/metal_plate_02_Diffuse.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_diff_1k.png",
+    "size": 5401242,
+    "sha256": "6565bd25062e3f724018cc6ddd83ba896bdae7a7026635d670491eced3294463"
+  },
+  "source/metal_plate_02_Displacement.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_disp_1k.png",
+    "size": 1525214,
+    "sha256": "3a13ef446597def8f6785565bf615e2bcbe3e2f1f3c2d1d45bd1c0abd5643ff1"
+  },
+  "source/metal_plate_02_nor_gl.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_nor_gl_1k.png",
+    "size": 3580368,
+    "sha256": "a39eee156a992afef4f1453010f2f2ff3c01cd6b5e0ce408259954ce25dd049f"
+  },
+  "source/metal_plate_02_arm.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_arm_1k.png",
+    "size": 5390079,
+    "sha256": "7b8221dcba57767eac0509066cfc50bc3183bc4a0c2613c2c61047083ee8e202"
+  },
+  "source/brick_wall_003_Diffuse.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_wall_003/brick_wall_003_diffuse_1k.png",
+    "size": 1997178,
+    "sha256": "2f2a66005e49592886dd29f11ba47a2b96fa0650e1e46d8bbc0317c7399d7a8e"
+  },
+  "source/brick_wall_003_Displacement.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_wall_003/brick_wall_003_displacement_1k.png",
+    "size": 2029646,
+    "sha256": "c68e43216e11d7d0a0cf3f280547a82fb0c540d781dd33ebe367de5e7c95bfcf"
+  },
+  "source/brick_wall_003_nor_gl.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_wall_003/brick_wall_003_nor_gl_1k.png",
+    "size": 2255417,
+    "sha256": "d4ff61e2720b0fa7d863578b27d12322a13fb132c5d3bc8e50b7dc294e4fc274"
+  },
+  "source/brick_wall_003_arm.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_wall_003/brick_wall_003_arm_1k.png",
+    "size": 1442686,
+    "sha256": "f1c8d56f26f4e2dec5612734e5f8cea6cf0accb948c973aed086abebb69b774c"
+  },
+  "source/fabric_leather_01_Diffuse.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/fabric_leather_01/fabric_leather_01_diff_1k.png",
+    "size": 2080224,
+    "sha256": "331269e5291760f8ccd671afad22a1b33a58e329ce97c0c6830c3b56a9c95753"
+  },
+  "source/fabric_leather_01_Displacement.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/fabric_leather_01/fabric_leather_01_disp_1k.png",
+    "size": 1892284,
+    "sha256": "ccf961ad6bede5333086fc97fbfaf0658898e915bb3fdaaf54a877e0c1370a44"
+  },
+  "source/fabric_leather_01_nor_gl.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/fabric_leather_01/fabric_leather_01_nor_gl_1k.png",
+    "size": 1793187,
+    "sha256": "dfdc5cf745c3a8223a19eb5603f9b42ab96e56024bfdffe9a33d9300c87ef764"
+  },
+  "source/fabric_leather_01_arm.png": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/fabric_leather_01/fabric_leather_01_arm_1k.png",
+    "size": 1873648,
+    "sha256": "c3a4bcb2b6dec215d6a98c24bad6b2a4932d1e5433e73f165fc42afd12e328b8"
+  }
+}

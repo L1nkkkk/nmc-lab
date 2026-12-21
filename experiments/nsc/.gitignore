@@ -1,0 +1,14 @@
+/inputs/
+/streams/
+/raw/
+/models/
+/res/
+/bin/
+/gpu-inputs/
+/files/
+/hybrid/
+/weld/
+*.s10
+*.ns11
+*.so
+*.dll

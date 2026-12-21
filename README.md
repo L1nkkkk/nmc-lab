@@ -4,7 +4,11 @@
 
 NMC Lab 研究面向实时光栅化的静态三角网格压缩。它与 [NTC 纹理研究](https://github.com/L1nkkkk/ntc_learning) 分开维护。第一条路线保留顶点对应、面索引和逐角属性，只编码位置。允许重剖分的方法单列评测。
 
-当前版本提供 CPU 保真度评测、可解码的位置量化基线，以及对公开 NGF 模型的特征精度实验。自研神经编解码器、游戏引擎集成和目标 GPU 计时仍在研究计划中。
+## NSC 神经表面压缩实验
+
+[Windows + NVIDIA 入门](experiments/nsc/README.md) · [本地 Agent 任务](experiments/nsc/LOCAL_AGENT.md) · [原始评测协议](experiments/nsc/protocol.md)
+
+从仓库根目录在 PowerShell 执行 `.\experiments\nsc\windows.ps1 -Mode native`，运行 NSC 11 位置分块实验。NSC 10 的六种架构及混合表示复核使用 WSL2。NVIDIA 原生 OpenGL 计时单独执行。下方早期 CPU 保真度实验仍可独立运行。
 
 [评测方法](docs/mesh-fidelity-benchmark.md) · [实时解码调研](docs/mesh-compression-runtime.md) · [实验计划](docs/experiments.md) · [逐模型结果](benchmarks/fidelity/results/summary.csv)
 
@@ -66,4 +70,4 @@ NGF 实验比较量化特征与原网络 FP32 解码输出。它衡量特征量�
 
 ## 数据与引用
 
-感谢 [Stanford Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/) 和 [Neural Geometry Fields for Meshes](https://github.com/iveevi/ngf) 作者提供研究数据。仓库保留复现脚本与测量结果。原始网格、权重和第三方源码均由各自上游提供，使用时请遵守对应条款。
+感谢 [Stanford Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/) 和 [Neural Geometry Fields for Meshes](https://github.com/iveevi/ngf) 作者提供研究数据。仓库保留复现脚本与测量结果。原始网格和权重由各自上游提供。NSC 随附 meshoptimizer 的源码与 MIT 许可，其他依赖和模型请遵守各自条款。

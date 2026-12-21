@@ -1,0 +1,13 @@
+{
+  "assets": ["rock", "BoomBox", "Corset"],
+  "block_sizes": [64, 128, 256],
+  "seeds": [17, 43],
+  "position_bits": 16,
+  "epochs": 180,
+  "width": 32,
+  "lr": 0.005,
+  "cpu_decode_repetitions": 21,
+  "compression_level": 6,
+  "expected_gpu": "RTX 5060 Ti",
+  "expected_vram_gib": 16
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "baseline": {
+    "assets": ["rock", "plate", "wall", "leather", "wave", "foil", "BoomBox", "Corset"],
+    "seeds": [17, 43],
+    "rates": [1, 0, 2],
+    "astc_blocks": [6, 4],
+    "position_bits": [12, 13, 14, 15, 16],
+    "residual_bits": [5, 7, 9],
+    "steps": 115,
+    "width": 16,
+    "render_size": 192,
+    "cpu_warmup": 3,
+    "cpu_reps": 21
+  },
+  "quality": {
+    "p99_ppm": 100,
+    "angle_deg": 2,
+    "normal_p95_deg": 12,
+    "min_iou": 0.99,
+    "min_view_db": 28,
+    "mean_db": 32
+  },
+  "expected": {
+    "review": {"rebuilt": 193, "rewrapped": 240, "cross_views": 1770, "hybrid": 104, "weld": 63, "hybrid_views": 1040, "weld_views": 630, "conditional_pairs": 24},
+    "full": {"all": 703, "views": 7030, "rewrap": 240, "truncations": 156}
+  },
+  "gpu": {"warmup": 10, "reps": 51, "batch": 32, "max_abs_error": 0.0001}
+}

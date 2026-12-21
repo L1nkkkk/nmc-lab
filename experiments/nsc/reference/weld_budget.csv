@@ -1,0 +1,5 @@
+asset,vertices,coarse_groups,source_groups,merged,wrong_ids,raw_record,streams
+rock,7914,7424,7424,0,0,0,0
+foil,2048,1569,2048,479,479,71,21
+BoomBox,3575,3085,3133,48,66,91,21
+Corset,11505,9330,9774,444,523,338,21
