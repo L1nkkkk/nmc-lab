@@ -1,0 +1,16 @@
+asset,order,method,bytes,bpv
+rock,raw,local_aabb_raw_B64,44034,5.5641
+rock,gate_f,local_aabb_raw_B64,44645,5.6413
+rock,gate_f,mpara_subgroup16_varint,35974,4.5456
+rock,gate_f,mpara_subgroup16_varint_zlib6,35768,4.5196
+rock,gate_f,mpara_byteplanes_zlib6_whole,38394,4.8514
+BoomBox,raw,local_aabb_raw_B64,19433,5.4358
+BoomBox,gate_f,local_aabb_raw_B64,19451,5.4408
+BoomBox,gate_f,mpara_subgroup16_varint,15816,4.4241
+BoomBox,gate_f,mpara_subgroup16_varint_zlib6,15057,4.2117
+BoomBox,gate_f,mpara_byteplanes_zlib6_whole,15451,4.322
+Corset,raw,local_aabb_raw_B64,55131,4.7919
+Corset,gate_f,local_aabb_raw_B64,55155,4.794
+Corset,gate_f,mpara_subgroup16_varint,46463,4.0385
+Corset,gate_f,mpara_subgroup16_varint_zlib6,43531,3.7837
+Corset,gate_f,mpara_byteplanes_zlib6_whole,38440,3.3412

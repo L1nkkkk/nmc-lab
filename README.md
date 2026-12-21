@@ -10,7 +10,7 @@ NMC Lab 研究面向实时光栅化的静态三角网格压缩。它与 [NTC 纹
 
 从仓库根目录在 PowerShell 执行 `.\experiments\nsc\windows.ps1 -Mode native`，运行 NSC 11 位置分块实验。NSC 10 的六种架构及混合表示复核使用 WSL2。NVIDIA 原生 OpenGL 计时单独执行。下方早期 CPU 保真度实验仍可独立运行。
 
-[评测方法](docs/mesh-fidelity-benchmark.md) · [实时解码调研](docs/mesh-compression-runtime.md) · [实验计划](docs/experiments.md) · [逐模型结果](benchmarks/fidelity/results/summary.csv)
+[评测方法](docs/mesh-fidelity-benchmark.md) · [实时解码调研](docs/mesh-compression-runtime.md) · [实验计划](docs/experiments.md) · [RTX 5060 Ti 复核与 NSC 11 探索报告](docs/nsc-rtx5060ti-report.md) · [逐模型结果](benchmarks/fidelity/results/summary.csv)
 
 ## 跑通第一个实验
 

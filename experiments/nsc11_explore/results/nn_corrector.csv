@@ -1,0 +1,4 @@
+asset,mae_mpara,mae_mpara_nn,wt_bytes,mpara_bp_zlib6_B,mpara_nn_bp_zlib6_B,delta_zlib6_B,mpara_sg16_B,mpara_nn_sg16_B,delta_sg16_B
+rock,486.277,477.498,534,38394,38890,496,35974,36432,458
+BoomBox,372.263,449.803,534,15451,17030,1579,15816,16483,667
+Corset,269.339,272.581,534,38440,43289,4849,46463,47175,712
