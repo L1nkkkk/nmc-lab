@@ -1,0 +1,29 @@
+{
+  "smoke": {
+    "asset":"Beast", "res":256, "coarse":16, "fine":64, "width":32,
+    "steps":16, "batch":1024, "samples":2500, "frame":[960,540],
+    "views":["hide"], "poses":[0.25], "levels":[2],
+    "gallery":["sep","joint","coupled"], "passes":["pbr","clay","color","tex_only"]
+  },
+  "beast": {
+    "asset":"Beast", "res":1024, "coarse":128, "fine":512, "width":48,
+    "steps":6000, "batch":16384, "samples":100000, "frame":[3840,2160],
+    "views":["front_full","hide","horn","fang"], "poses":[0.25,0.65], "levels":[0,1,2]
+  },
+  "pilot": {
+    "asset":"Whirlwind-4K", "res":1024, "coarse":64, "fine":256, "width":48,
+    "steps":5000, "batch":32768, "samples":50000, "frame":[1920,1080],
+    "views":["joint","macro"], "poses":[0.25,0.65], "levels":[0,1,2]
+  },
+  "hero": {
+    "asset":"Whirlwind-4K", "res":4096, "coarse":256, "fine":1024, "width":64,
+    "steps":24000, "batch":65536, "samples":150000, "frame":[3840,2160],
+    "views":["front_full","joint","macro","plate"], "poses":[0.25,0.65,0.85], "levels":[0,1,2]
+  },
+  "held": {
+    "asset":"FireDragon", "res":1024, "coarse":128, "fine":512, "width":48,
+    "steps":10000, "batch":32768, "samples":100000, "frame":[3840,2160],
+    "views":["front_full","arm_closeup","leg_wing_closeup","back_3q"],
+    "poses":[0.25,0.65,0.85], "levels":[0,1,2]
+  }
+}

@@ -1,0 +1,7 @@
+# Install into the existing CUDA-enabled PyTorch environment. Do not replace its torch build.
+numpy>=1.26,<3
+Pillow>=10
+libigl==2.6.3
+moderngl>=5.10
+glcontext>=3
+zstandard>=0.22

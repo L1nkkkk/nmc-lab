@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSC 14 · 近景对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101318;color:#f3f5f7;font:15px system-ui,sans-serif}main{max-width:3200px;margin:auto;padding:18px}
+h1{font-size:23px;font-weight:600;margin:0 0 6px}header,nav,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+header{justify-content:space-between}small,#info,footer{color:#aab9c8;font-size:13px}nav{margin:19px 0 12px}select,button{background:#1c2530;border:1px solid #3b495a;border-radius:6px;font:inherit;color:inherit;padding:7px 11px}
+select:focus,button:hover,button:focus{border-color:#8be9cc}label{display:flex;align-items:center;gap:8px}#stats{font-size:14px;color:#ecf1f7;line-height:2;margin-bottom:12px;font-variant-numeric:tabular-nums}
+#strip{overflow:auto;max-height:76vh;display:flex;gap:8px;align-items:start}figure{margin:0;min-width:0;flex:1 1 0}figcaption{position:sticky;top:0;z-index:2;font-weight:550;padding:10px;background:#242c38}img{width:100%;display:block;background:#0f1114}#strip.native figure{min-width:max-content;flex:none}#strip.native img{width:auto}#strip.zoom img{width:var(--zoom);image-rendering:pixelated}
+footer{margin-top:15px;line-height:1.8}#flag{font-size:14px;color:#f9c584}#flag.good{color:#85e0bd}#strip figure[hidden]{display:none}
+</style>
+<main><header><div><h1 id="title"></h1><small id="info"></small></div><strong id="flag"></strong></header>
+<nav><label>方案<select id="method"></select></label><label>机位<select id="view"></select></label><label>通道<select id="pass"></select></label>
+<label>画幅<select id="shot"><option value="roi">原像素局部</option><option value="all">整帧</option></select></label>
+<label>显示<select id="scale"><option value="fit">适应窗口</option><option value="native">1∶1</option><option value="zoom">2× 像素</option></select></label>
+<button id="blink">按住看原图 · 空格</button><button id="single">只看重建</button></nav>
+<div id="stats"></div>
+<div id="strip"><figure id="left"><figcaption>原始模型</figcaption><img id="original" alt="原始图"></figure>
+<figure><figcaption id="label"></figcaption><img id="candidate" alt="重建图"></figure>
+<figure id="right"><figcaption>绝对误差 ×4</figcaption><img id="error" alt="放大四倍的像素差"></figure></div>
+<footer>选择「只看重建」和「1∶1」，按住空格原位切换。局部坐标由原图固定，误差亮度放大四倍。亮度梯度比接近 1 说明边缘强度接近，仍需查看边缘相关性和颜色。单帧通过仅代表该视角。<br>
+<span id="source"></span>　来源与授权见仓库 experiments/nsc13/assets/CREDITS.md。</footer>
+</main><script>
+const d=__MANIFEST__;
+const el=id=>document.getElementById(id);
+const names={full:"全拓扑 + 独立材质",flat:"无位移细分",disp8:"显式 8 位位移",sep:"独立 4+4",split2:"独立 2+2",stop:"切断材质梯度",joint:"联合 4",coupled:"联合 + 光照监督",balanced:"联合 + 梯度平衡"};
+const channels={pbr:"完整 PBR",clay:"几何灰模",color:"纯底色",tex_only:"原网格 + 解码底色",geo_only:"解码网格 + 原材质",off:"关闭几何预测"};
+function populate(k,items,labels={}){
+ let x=el(k),old=x.value;x.replaceChildren();
+ for(const v of items)x.add(new Option(labels[v]||v,v));
+ if(items.includes(old))x.value=old;
+}
+populate('method',Object.keys(d.variants),names);
+if(d.variants.joint)el("method").value="joint";
+populate('view',d.views);
+if(d.views.includes("macro"))el("view").value="macro";
+el("title").textContent="NSC 14   /   "+d.asset+"   ·   近景还原";
+el("source").textContent=d.gl+"　神经贴图输出边长 "+d.texture_res+" px";
+let one=false, normalURL="";
+function show(){
+ let k=el('view').value,m=el('method').value,z=d.variants[m];
+ let rows=d.rows.filter(r=>r.view===k&&r.mode===m);
+ populate('pass',rows.map(r=>r.channel),channels);
+ let c=el('pass').value,r=rows.find(t=>t.channel===c),crop=el('shot').value==='roi',p=crop?'roi_':'',s=crop?'-roi.png':'.png';
+ el('original').src=k+'-'+r.reference+'-ref'+s;
+ normalURL=k+'-'+c+'-'+m+s;
+ el("candidate").src=normalURL;
+ if(crop)el('error').src=k+'-'+c+'-'+m+'-err.png';
+ el('right').hidden=!crop||one;el('left').hidden=one;
+ let scale=el("scale").value;
+ el("strip").className=scale==='zoom'?'native zoom':scale;
+ el("strip").style.setProperty('--zoom',2*(crop?d.boxes[k][2]-d.boxes[k][0]:r.width)+'px');
+ el('info').textContent=r.width+' × '+r.height+'　'+d.gt_faces.toLocaleString()+' 面 → '+z.carrier_faces.toLocaleString()+' 面载入 → '+z.faces.toLocaleString()+' 面绘制　'+z.stream_bytes.toLocaleString()+' B';
+ el("label").textContent=names[m]+' · '+channels[c];
+ el("flag").textContent=r.screen_pass?'单帧通过':'单帧未通过';
+ el("flag").className=r.screen_pass?'good':'';
+ el("stats").textContent=(crop?'局部':'整帧')+'前景 PSNR '+r[p+'psnr_db'].toFixed(2)+' dB　轮廓 IoU '+r[p+'iou'].toFixed(4)+'　梯度比 '+r[p+'sharp_ratio'].toFixed(3)+'　边缘相关 '+r[p+'edge_corr'].toFixed(3)+'　最大通道均值偏差 '+r[p+'bias_max_u8'].toFixed(2)+'/255';
+}
+document.querySelectorAll("select").forEach(x=>x.onchange=show);
+el('single').onclick=()=>{one=!one;el("single").textContent=one?'恢复并排':'只看重建';show()};
+function toggle(b){el("candidate").src=b?el("original").src:normalURL}
+el("blink").onpointerdown=()=>toggle(true);
+for(const e of ["pointerup","pointercancel","blur"])addEventListener(e,()=>toggle(false));
+for(const e of ["keydown","keyup"])addEventListener(e,ev=>{if(ev.code==="Space"&&ev.target.tagName!=="SELECT"){ev.preventDefault();if(!ev.repeat)toggle(e==="keydown")}});
+show();
+</script></html>
