@@ -13,16 +13,16 @@ names=('nearest','uv','guarded_uv')
 def cross(a,b):
     return a[:,0]*b[:,1]-a[:,1]*b[:,0]
 
-def query(src,b,p,rad,mo):
+def query(src,b,p,rad,mo,ids=None):
     # Connected components in the original per-primitive indexed topology.
     f=src.faces.astype('i8')
     i=f.ravel(); j=np.roll(f,1,axis=1).ravel()
     comp,lab=connected_components(coo_matrix((np.ones(len(i)),(i,j)),shape=(len(src.pos),)*2),directed=False)
-    ids=np.unique(M.simplify(src,mo,1/16))
+    if ids is None: ids=np.unique(M.simplify(src,mo,1/16))
     assert np.allclose(b.pos,src.pos[ids],atol=max(1e-7,float(np.ptp(src.pos,axis=0).max()/65000)))
     high=lab[f[:,0]]
     corners=lab[ids[b.faces]]
-    # carrier is refined twice, with the 16 children of each face contiguous.
+    # Uniform 1:4 refinement keeps children of each parent contiguous.
     groups=p.faces.reshape(len(b.faces),-1)
     lo=np.full(len(p.pos),2**30); hi=np.full(len(p.pos),-1)
     np.minimum.at(lo,groups,corners.min(1)[:,None])
