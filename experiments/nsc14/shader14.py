@@ -93,9 +93,8 @@ void main() {
         for (int i = 0; i < u_width; ++i) s += w[row + i] * h2[i];
         d[j] = s;
     }
-    float len = length(d);
-    if (rad <= 0.0) d = vec3(0.0);
-    else if (len > rad && len > 1e-8) d *= (rad / len);
+    // Match network14.Surface.displacement + codec14.decode, before limit_motion.
+    d = rad * tanh(d);
     out_delta[gid] = vec4(d, rad);
 }
 """
@@ -253,12 +252,8 @@ def benchmark_archive(n14_path: Path, mo_path: Path, reps: int = 100):
         g_t = torch.from_numpy(cdata["group"]).to(device)
         f_t = torch.from_numpy(cdata["feat"]).to(device)
         rad_t = torch.from_numpy(cdata["radius"]).to(device).squeeze(-1)
-        ref_d = net.displacement(uv_t, g_t, f_t).cpu().numpy()
-        mag = np.linalg.norm(ref_d, axis=1)
-        rad_np = cdata["radius"][:, 0]
-        ref_d[rad_np <= 0] = 0
-        mask = (rad_np > 0) & (mag > rad_np)
-        ref_d[mask] *= (rad_np[mask, None] / mag[mask, None])
+        # Compare object-space offsets, before the codec's separate safety guard.
+        ref_d = net.displacement(uv_t, g_t, f_t).cpu().numpy() * cdata["radius"]
         ref_map0 = network14.bake(net, 0, res, device)
 
     # OpenGL 4.30 Compute Shader setup

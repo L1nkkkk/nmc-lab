@@ -37,14 +37,16 @@ def compress_aux_bc(n14_path: Path, comp_level: int = 9):
         w, h = pil.size
         if mode == "L":
             # BC4 single-channel 4-bpp (0.5 B/px)
-            rgba = np.ascontiguousarray(np.asarray(pil.convert("RGBA"), dtype=np.uint8))
-            surf = ispc_texcomp.RGBASurface(rgba.tobytes(), w, h, w * 4)
+            # The BC4 compressor expects exactly one byte per pixel.
+            gray = np.ascontiguousarray(np.asarray(pil, dtype=np.uint8))
+            surf = ispc_texcomp.RGBASurface(gray.tobytes(), w, h, w)
             bc = ispc_texcomp.compress_blocks_bc4(surf)
             fmt = "BC4"
         else:
             rgba = np.ascontiguousarray(np.asarray(pil.convert("RGBA"), dtype=np.uint8))
             surf = ispc_texcomp.RGBASurface(rgba.tobytes(), w, h, w * 4)
-            bc = ispc_texcomp.compress_blocks_bc7(surf, ispc_texcomp.BC7EncSettings.from_profile("veryfast"))
+            profile = "alpha_veryfast" if np.min(rgba[:, :, 3]) < 255 else "veryfast"
+            bc = ispc_texcomp.compress_blocks_bc7(surf, ispc_texcomp.BC7EncSettings.from_profile(profile))
             fmt = "BC7"
         bc_z = comp.compress(bytes(bc))
         bc_zstd_sum += len(bc_z)
