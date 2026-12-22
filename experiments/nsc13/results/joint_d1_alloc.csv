@@ -1,0 +1,4 @@
+allocator,budget_B,total_B,area_w_psnr_db,slot_mean_psnr_db,scales
+Uniform_0.5R,3805866,3805866,28.906,29.408,"{'Tail': 2, 'Head': 2, 'Cage': 2, 'Legs': 2, 'Foot': 2, 'Wings_1': 2, 'Wings_2': 2, 'Arms': 2, 'Gloves': 2}"
+GeoGuided_D1,3805866,3489197,28.735,29.043,"{'Gloves': 2, 'Arms': 2, 'Wings_2': 2, 'Wings_1': 2, 'Foot': 2, 'Legs': 2, 'Cage': 4, 'Head': 2, 'Tail': 2}"
+TexErrorOnly,3805866,3485751,28.731,29.096,"{'Gloves': 2, 'Arms': 2, 'Wings_2': 4, 'Wings_1': 2, 'Foot': 2, 'Legs': 2, 'Cage': 2, 'Head': 2, 'Tail': 2}"

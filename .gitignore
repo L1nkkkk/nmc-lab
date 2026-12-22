@@ -26,6 +26,7 @@ dist/
 *.off
 *.npz
 *.bin
+*.ns13
 *.qpos
 *.pt
 *.pth

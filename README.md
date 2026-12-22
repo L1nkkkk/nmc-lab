@@ -6,7 +6,7 @@ NMC Lab 研究面向实时光栅化的静态三角网格压缩。它与 [NTC 纹
 
 ## NSC 神经表面压缩实验
 
-**NSC 13 复杂游戏资产实验**　[本地启动](experiments/nsc13/README.md) · [Agent 任务书](experiments/nsc13/NSC13-AGENT.md) · [模型清单](experiments/nsc13/assets/checked.csv)
+**NSC 13 复杂游戏资产实验**　[NSC 13 实证报告](docs/nsc13-report.md) · [先验对比](docs/nsc13-prior-art.md) · [实验结果 CSV](experiments/nsc13/results/) · [本地启动](experiments/nsc13/README.md) · [Agent 任务书](experiments/nsc13/NSC13-AGENT.md) · [模型清单](experiments/nsc13/assets/checked.csv)
 
 [Windows + NVIDIA 入门](experiments/nsc/README.md) · [本地 Agent 任务](experiments/nsc/LOCAL_AGENT.md) · [原始评测协议](experiments/nsc/protocol.md)
 
