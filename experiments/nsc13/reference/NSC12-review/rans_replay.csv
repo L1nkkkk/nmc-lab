@@ -1,0 +1,13 @@
+asset,split,seed,weight_B,repo_per_asset_B,cpu_batch_B,cpu_batch3_B,changed_cdf_rows,bitstream_changed,bulk_replay,batch3_replay,cpu_train_s,cpu_batch3_replay_s,path_b_B,best_stream_tag,best_stream_B,saved_vs_best_B,saved_vs_best_pct,cpu_batch3_sha256
+DragonAttenuation,unseen,17,1092,1316544,1316628,1316628,0,False,exact,exact,7.613,29.826,1348859,rawq16_zstd,1342261,25633,1.9097,349ad5f45d268e995a55cb73035428b52f20c53564ff51b8dd69c6031a5d9c9f
+AntiqueCamera,unseen,17,1092,98182,98198,98198,0,False,exact,exact,1.455,8.944,98145,gate_planes_zlib6,94818,-3380,-3.5647,bf0c49b6053a21a1a88252ca268c134c1e041f95ac62994ad465ab7476b6b3b6
+DamagedHelmet,unseen,17,1092,75018,75018,75018,0,False,exact,exact,0.459,3.127,68403,rawq16_zstd,67036,-7982,-11.907,3c3e0448f31b4c909b82a1bfe486535e02cb3ce5ba54317823bcf0b754a64d64
+Corset,dev,17,1092,69079,69075,69075,0,False,exact,exact,0.358,2.047,60588,pathB_raw_planes_zstd,60588,-8487,-14.0077,90e61f9d2b8d7fbca732e9e072ba0f4d173eac85b84e4148ed199c7a927bda3e
+rock,dev,17,1092,88026,88026,88026,0,False,exact,exact,0.23,1.363,92222,mpara_cache_then_fetch_sg16,89186,1160,1.3007,bbb9fba559ef93be26d6fc05633de8b9283b74931a38c7aa4a63aac840717b3a
+Lantern,unseen,17,1092,22757,22757,22757,0,False,exact,exact,0.142,0.622,20181,pathB_raw_planes_zstd,20181,-2576,-12.7645,c8dd271e0f5fad2f73611791cadc8f483e3424b910f2365f793d879c6160d6f9
+BoomBox,dev,17,1092,24621,24621,24621,0,False,exact,exact,0.107,1.164,24245,pathB_raw_planes_zstd,24245,-376,-1.5508,0e7a7ece0098bc7c883048718c1289fd795b2699ef36f9ba60bd59d01dc19c77
+CesiumMan,unseen,17,1092,29491,29491,29491,0,False,exact,exact,0.307,0.537,30291,gate_planes_zlib6,29362,-129,-0.4393,ff095ea82bcc55098972188bb483b820b749b26f22a405a9a570449bc6481c12
+WaterBottle,unseen,17,1092,19106,19106,19106,0,False,exact,exact,0.076,0.43,15739,pathB_raw_planes_zstd,15739,-3367,-21.3927,8e2fdd9ecc519b94ce326053c9043135d2fdbfa4e09e8d98999c13be33c7d464
+foil,unseen,17,1092,8756,8756,8756,0,False,exact,exact,0.065,0.382,6386,mo_raw_zstd,6311,-2445,-38.7419,d70cc901fc11761f60e61d5aa05fe28786e0abbf2ce7dc45e4c3a960acb784a3
+Fox,unseen,17,1092,11469,11473,11473,0,False,exact,exact,0.064,0.199,10408,rawq16_zstd,4314,-7159,-165.9481,a283f6d787e49c0ff46d6c9951822d0b04d1c2e583679d7197498830fd07a8e8
+Avocado,unseen,17,1092,4211,4211,4211,0,False,exact,exact,0.022,0.068,3372,gate_sg8,3181,-1030,-32.3798,85091d4ce1560039f64d0885643659e179fded63929aafebbbebc789ee131d87

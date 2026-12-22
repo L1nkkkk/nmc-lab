@@ -1,0 +1,9 @@
+/assets/data/
+/assets/node_modules/
+**/inputs/
+**/streams/
+**/bin/
+*.s10
+*.s10.gz
+*.dll
+*.so

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>传统几何 + FNTC 与联合 NSC ／ 逐资产实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:990px;padding:30px 22px 60px;font-family:system-ui,"Microsoft Yahei",sans-serif;background:#f5f5f0;color:#162b30;font-variant-numeric:tabular-nums;line-height:1.65}
+small,.note{font-size:13px;color:#52656a}h1{font-weight:740;font-size:clamp(24px,4vw,37px);line-height:1.26;letter-spacing:-.03em;margin:14px 0}h2{margin:28px 0 8px;font-size:20px}p{margin:8px 0 14px}header{border-top:4px solid #193e46;padding-top:16px}.k{font-weight:700;color:#11605b;letter-spacing:.08em;font-size:13px}
+section{border:1px solid #d8dfda;background:white;border-radius:14px;padding:20px;margin-top:20px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:10px 8px;text-align:right;border-bottom:1px solid #dfe4e2}td:first-child,th:first-child{text-align:left}th{color:#52656a;font-weight:530}tr:last-child td{border:none}.wide{overflow:auto}.fields{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#465e63}
+select,input,button{background:#fff;color:#1c3a42;border:1px solid #a5b9b6;font:inherit;font-size:15px;border-radius:7px;padding:9px;min-height:40px}button{background:#173b42;color:#fff;cursor:pointer;padding:8px 14px}input{width:115px}svg{width:100%;display:block;min-width:560px}svg text{fill:#486169;font-size:13px}#inspect{min-height:30px;font-size:14px;background:#edf4f3;border-radius:6px;padding:9px 13px}a{color:#056862}b{font-weight:650}.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+@media(max-width:630px){section{padding:12px}body{padding:18px 12px}td,th{padding:8px 6px;font-size:13px}}
+</style>
+<header><div class=k>NSC 10　 /　整包对照　 ·　 8 件资产　 /　 960 次编码　 /　 9,600 帧</div>
+<h1>同一件模型，几何与材质一起压能省多少？</h1>
+<p>在 5 件共同合格的资产上，按每件满足原门槛的最小传输包计算，传统几何加 FNTC 合计约 <b>233,082 B</b>，联合 NSC 为 <b>274,275 B</b>。后者大 17.67%，在这五件的最低合格档也都有更高的平均保留视角 PSNR。两档的画质有差距。</p></header>
+<section><div class=k>岩石　 /　近景预算 240,000 B　 /　位置 P99 ≤ 10 ppm</div>
+<div class=wide><table><thead><tr><th>两次训练均值</th><th>码流 B</th><th>Gzip 后 B</th><th>保留视角 dB ↑</th><th>P99 ppm ↓</th><th>CPU ms ↓</th></tr></thead><tbody>
+<tr><td>传统 + FNTC</td><td>253,926</td><td>238,269</td><td>37.82</td><td>6.90</td><td>5.61</td></tr>
+<tr><td>传统 + 旧版 NTC</td><td>257,124</td><td>239,835</td><td>37.30</td><td>6.90</td><td>1.27</td></tr>
+<tr><td>NSC 联合 D</td><td>267,950</td><td>239,635</td><td>36.54</td><td>7.79</td><td>17.51</td></tr></tbody></table></div>
+<small>此处选开发视角平均 PSNR 最高的合格档。CPU 一列是两次训练共 62 次 Python 参考解码的中位数，不含读盘、Gzip 和绘制。不同软件实现的耗时不能预测 GPU 表现。</small></section>
+<h2>在不同预算下看画质</h2>
+<p class=note>用开发视角选档，再看 4 个保留视角。圆点表示通过开发门槛的候选，空心点未通过保留门槛。图中越靠左文件越小，越靠上画质越好。手动反复选档属于探索性分析。</p>
+<section><div class=fields>
+<label>资产<select id=asset></select></label><label>训练种子<select id=seed><option>17</option><option>43</option></select></label>
+<label>位置 P99 上限<select id=pos><option>10</option><option>25</option><option>50</option><option>100</option></select></label>
+<label>传输预算 B<input id=cap type=number value=240000 min=0 step=1></label>
+<label>开发视角选档<select id=mode><option value=quality>最高 PSNR</option><option value=size>最小文件</option></select></label>
+<button id=reset>岩石近景</button></div>
+<div class=wide><svg id=plot viewBox="0 0 820 312" role="img" aria-label="传输体积和保留视角 PSNR 散点图"></svg></div>
+<div id=inspect>点选任意数据点查看该档指标。</div>
+<div class=wide><table><thead><tr><th>颜色及入选方案</th><th>配置</th><th>传输 B</th><th>开发 dB</th><th>保留 dB</th><th>P99 ppm</th><th>保留检查</th></tr></thead><tbody id=selected></tbody></table></div>
+<p class=note>配置左侧为几何位数或 D 的几何残差位数，右侧分别为 FNTC 特征块边长、旧版 NTC 块特征数或 D 的材质残差位数。加粗圆环标出入选点。切换资产会放宽到原门槛并取消体积上限。</p></section>
+<h2>各自最小合格整包</h2>
+<div class=wide><table><thead><tr><th>两个种子的平均</th><th>传统 + FNTC</th><th>传统 + 旧版 NTC</th><th>联合 NSC</th></tr></thead><tbody>__TABLE__</tbody></table></div>
+<p class=note>每格为传输字节和保留视角 dB。薄片仅独立方案过关。BoomBox 和 Corset 均无双方合格对照。原门槛要求位置 P99 ≤ 100 ppm、面法线平均偏差 ≤ 2°、拓扑及相交检查合格、法线贴图角度 P95 ≤ 12°。两组视角均须轮廓 IoU ≥ 0.99、平均 ≥ 32 dB、最差 ≥ 28 dB。</p>
+<h2>适用范围</h2>
+<p>整包包括三个几何层级所需数据、8 通道材质、模型参数和目录，统一使用 Gzip 6。贴图尺寸为 64² 或 128²，渲染为 192²。只比较完整近景，未给 D 的渐进下载能力计收益。该样本不足以代表 2K 角色、动画或生产级 GPU 的实时开销。</p>
+<p class=note>FNTC 采用 <a href="https://github.com/L1nkkkk/ntc_learning/tree/f86d13aed3baf0a9fe32afa85c97108b963daef1/ntc_lab">ntc_learning</a> 的 A_affine 双特征图架构，适配 NSC 的八通道数据和短训练。旧版是 NSC 10 自带的 4×4 块式 NTC。未运行 NVIDIA RTXNTC。<a href="https://github.com/L1nkkkk/nmc-lab/blob/851d4a02c84e3c75893c4b912970a517b61ef671/experiments/nsc12/stage_neural.py#L509-L570">NSC 12 的体积表</a>沿用原贴图，本次联合编码来自 NSC 10 的 D。所有曲线数据均在本页内，可离线使用。</p>
+<script>
+const rows=__ROWS__;
+const assets={rock:'岩石',plate:'金属板',leather:'皮革',wall:'砖墙',wave:'合成波面',foil:'合成薄片',BoomBox:'BoomBox',Corset:'Corset'};
+const nameOf={N:'传统 + FNTC',I:'传统 + 旧版 NTC',D:'联合 NSC'},color={N:'#00756a',I:'#4364ba',D:'#ca5526'};
+const by=id=>document.getElementById(id),num=n=>n.toLocaleString('en-US'),fixed=n=>n.toFixed(2);
+by('asset').innerHTML=Object.keys(assets).map(k=>'<option value="'+k+'">'+assets[k]+'</option>').join('');
+function details(i){let r=rows[i];by('inspect').textContent=nameOf[r[2]]+'　'+r[3]+' / '+r[4]+'　'+num(r[5])+' B　保留 '+fixed(r[8])+' dB　P99 '+fixed(r[6])+' ppm　法线 P95 '+fixed(r[11])+'°'}
+function render(){
+ const cap=by('cap').value===''?Infinity:+by('cap').value, pick=by('mode').value;
+ let data=rows.filter(r=>r[0]===by('asset').value&&r[1]===+by('seed').value&&r[6]<=+by('pos').value&&r[9]);
+ let chosen=[];
+ by('selected').innerHTML=Object.keys(nameOf).map(m=>{
+ let ok=data.filter(r=>r[2]===m&&r[5]<=cap).sort((a,b)=>(pick==='quality'?b[7]-a[7]:0)||a[5]-b[5]);
+ let head='<tr><td><span class=chip style="background:'+color[m]+'"></span>'+nameOf[m]+'</td>';
+ if(ok.length===0)return head+'<td colspan=6>无合格候选</td></tr>';
+ let r=ok[0];chosen.push(r);return head+[r[3]+' / '+r[4],num(r[5]),fixed(r[7]),fixed(r[8]),fixed(r[6]),r[10]?'通过':'失败'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
+ let el=by('plot');by('inspect').textContent='点选任意数据点查看该档指标。';
+ if(!data.length){el.innerHTML='<text x="410" y="145" text-anchor="middle">当前精度与开发视角门槛下没有合格档位</text>';return}
+ let minX=Math.min(...data.map(r=>r[5])),maxX=Math.max(...data.map(r=>r[5])),lo=Math.floor(Math.min(...data.map(r=>r[8]))-.3),hi=Math.ceil(Math.max(...data.map(r=>r[8]))+.3);
+ let x=b=>70+710*(b-minX)/Math.max(1,maxX-minX),y=db=>263-227*(db-lo)/(hi-lo);
+ let chart='<text x="16" y="18">保留视角 PSNR · dB</text><text x="780" y="306" text-anchor="end">传输体积 · B</text>';
+ for(let j=0;j<5;j++){let b=minX+(maxX-minX)*j/4,q=lo+(hi-lo)*j/4;chart+='<path d="M60 '+y(q)+' H790" stroke="#dfe8e7"/><text x="49" y="'+(y(q)+4)+'" text-anchor="end">'+q.toFixed(1)+'</text><text x="'+x(b)+'" y="284" text-anchor="middle">'+num(Math.round(b))+'</text>'}
+ if(cap>=minX&&cap<=maxX)chart+='<path d="M'+x(cap)+' 26 V263" stroke="#52656a" stroke-dasharray="5 5"/>';
+ data.forEach(r=>{let i=rows.indexOf(r),px=x(r[5]),py=y(r[8]),c=color[r[2]];
+ chart+='<g style="cursor:pointer" tabindex="0" onfocus="details('+i+')" onmouseenter="details('+i+')" onclick="details('+i+')" opacity="'+(r[5]>cap ? .34 : .95)+'"><circle cx="'+px+'" cy="'+py+'" r="4.7" stroke-width="1.8" stroke="'+c+'" fill="'+(r[10]?c:'#fff')+'"/>'+(chosen.includes(r)?'<circle cx="'+px+'" cy="'+py+'" r="9" fill="none" stroke="'+c+'" stroke-width="2"/>':'')+'</g>'})
+ el.innerHTML=chart;
+}
+for(let key of ['asset','seed','cap','pos','mode'])by(key).oninput=()=>{if(key==='asset'){by('pos').value=100;by('cap').value=''}render()};
+by('reset').onclick=()=>{by('asset').value='rock';by('pos').value=10;by('seed').value=17;by('cap').value=240000;by('mode').value='quality';render()};render();
+</script></html>

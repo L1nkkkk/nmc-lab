@@ -6,6 +6,8 @@ NMC Lab 研究面向实时光栅化的静态三角网格压缩。它与 [NTC 纹
 
 ## NSC 神经表面压缩实验
 
+**NSC 13 复杂游戏资产实验**　[本地启动](experiments/nsc13/README.md) · [Agent 任务书](experiments/nsc13/NSC13-AGENT.md) · [模型清单](experiments/nsc13/assets/checked.csv)
+
 [Windows + NVIDIA 入门](experiments/nsc/README.md) · [本地 Agent 任务](experiments/nsc/LOCAL_AGENT.md) · [原始评测协议](experiments/nsc/protocol.md)
 
 从仓库根目录在 PowerShell 执行 `.\experiments\nsc\windows.ps1 -Mode native`，运行 NSC 11 位置分块实验。NSC 10 的六种架构及混合表示复核使用 WSL2。NVIDIA 原生 OpenGL 计时单独执行。下方早期 CPU 保真度实验仍可独立运行。

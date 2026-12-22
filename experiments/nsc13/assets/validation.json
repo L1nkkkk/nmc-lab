@@ -1,0 +1,169 @@
+{
+  "Whirlwind": {
+    "numErrors": 0,
+    "numWarnings": 10,
+    "numInfos": 9,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNUSED_OBJECT": 7,
+      "2_NODE_EMPTY": 2,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 10
+    },
+    "firstErrors": []
+  },
+  "Whirlwind-4K": {
+    "numErrors": 0,
+    "numWarnings": 10,
+    "numInfos": 9,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNUSED_OBJECT": 7,
+      "2_NODE_EMPTY": 2,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 10
+    },
+    "firstErrors": []
+  },
+  "SWAT": {
+    "numErrors": 0,
+    "numWarnings": 35,
+    "numInfos": 35,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_NODE_EMPTY": 35,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 35
+    },
+    "firstErrors": []
+  },
+  "FireDragon": {
+    "numErrors": 0,
+    "numWarnings": 6,
+    "numInfos": 12,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_NODE_EMPTY": 12,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 6
+    },
+    "firstErrors": []
+  },
+  "WarriorGirl": {
+    "numErrors": 0,
+    "numWarnings": 17,
+    "numInfos": 64,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNUSED_OBJECT": 30,
+      "2_NODE_EMPTY": 34,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 17
+    },
+    "firstErrors": []
+  },
+  "Gorilla": {
+    "numErrors": 0,
+    "numWarnings": 5,
+    "numInfos": 4,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_NODE_EMPTY": 4,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 5
+    },
+    "firstErrors": []
+  },
+  "Robot": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 1,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNUSED_OBJECT": 1
+    },
+    "firstErrors": []
+  },
+  "Beast": {
+    "numErrors": 0,
+    "numWarnings": 17,
+    "numInfos": 64,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNUSED_OBJECT": 34,
+      "2_NODE_EMPTY": 30,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 17
+    },
+    "firstErrors": []
+  },
+  "Bunker": {
+    "numErrors": 0,
+    "numWarnings": 3,
+    "numInfos": 13,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNUSED_OBJECT": 9,
+      "2_NODE_EMPTY": 4,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 3
+    },
+    "firstErrors": []
+  },
+  "FlightHelmet": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 5,
+    "numHints": 65,
+    "truncated": false,
+    "counts": {
+      "3_BUFFER_VIEW_TARGET_MISSING": 65,
+      "2_UNUSED_OBJECT": 5
+    },
+    "firstErrors": []
+  },
+  "CarConcept": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {},
+    "firstErrors": []
+  },
+  "coast_rocks_02": {
+    "numErrors": 0,
+    "numWarnings": 1,
+    "numInfos": 0,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "1_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE": 1
+    },
+    "firstErrors": []
+  },
+  "rock_07": {
+    "numErrors": 0,
+    "numWarnings": 1,
+    "numInfos": 0,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "1_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE": 1
+    },
+    "firstErrors": []
+  },
+  "Nemetona": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 2,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNSUPPORTED_EXTENSION": 1,
+      "2_UNUSED_OBJECT": 1
+    },
+    "firstErrors": []
+  }
+}

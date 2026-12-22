@@ -1,0 +1,8 @@
+llvmpipe (LLVM 19.1.7, 256 bits) smoke only
+rock validated 4 paths
+BoomBox validated 4 paths
+Corset validated 4 paths
+DamagedHelmet validated 4 paths
+AntiqueCamera validated 4 paths
+DragonAttenuation validated 4 paths
+ABeautifulGame validated 4 paths

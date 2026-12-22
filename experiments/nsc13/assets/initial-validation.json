@@ -1,0 +1,357 @@
+{
+  "Whirlwind": {
+    "numErrors": 107,
+    "numWarnings": 49884,
+    "numInfos": 9,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "2_UNUSED_OBJECT": 7,
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 107,
+      "2_NODE_EMPTY": 2,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 10,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49874
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "Whirlwind-4K": {
+    "numErrors": 107,
+    "numWarnings": 49884,
+    "numInfos": 9,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "2_UNUSED_OBJECT": 7,
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 107,
+      "2_NODE_EMPTY": 2,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 10,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49874
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "SWAT": {
+    "numErrors": 203,
+    "numWarnings": 49762,
+    "numInfos": 35,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 203,
+      "2_NODE_EMPTY": 35,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 35,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49727
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "FireDragon": {
+    "numErrors": 104,
+    "numWarnings": 49884,
+    "numInfos": 12,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 104,
+      "2_NODE_EMPTY": 12,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 6,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49878
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "WarriorGirl": {
+    "numErrors": 191,
+    "numWarnings": 49745,
+    "numInfos": 64,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "2_UNUSED_OBJECT": 30,
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 191,
+      "2_NODE_EMPTY": 34,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 17,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49728
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "Gorilla": {
+    "numErrors": 75,
+    "numWarnings": 49921,
+    "numInfos": 4,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 75,
+      "2_NODE_EMPTY": 4,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 5,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49916
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "Robot": {
+    "numErrors": 82,
+    "numWarnings": 0,
+    "numInfos": 1,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 82,
+      "2_UNUSED_OBJECT": 1
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "Beast": {
+    "numErrors": 117,
+    "numWarnings": 49819,
+    "numInfos": 64,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "2_UNUSED_OBJECT": 34,
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 117,
+      "2_NODE_EMPTY": 30,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 17,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49802
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "Bunker": {
+    "numErrors": 146,
+    "numWarnings": 49841,
+    "numInfos": 13,
+    "numHints": 0,
+    "truncated": true,
+    "counts": {
+      "2_UNUSED_OBJECT": 9,
+      "0_ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE": 146,
+      "2_NODE_EMPTY": 4,
+      "1_NODE_SKINNED_MESH_NON_ROOT": 3,
+      "1_ACCESSOR_JOINTS_USED_ZERO_WEIGHT": 49838
+    },
+    "firstErrors": [
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/0/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/1/output"
+      },
+      {
+        "code": "ANIMATION_SAMPLER_ACCESSOR_WITH_BYTESTRIDE",
+        "message": "bufferView.byteStride must not be defined for buffer views used by animation sampler accessors.",
+        "severity": 0,
+        "pointer": "/animations/0/samplers/2/output"
+      }
+    ]
+  },
+  "FlightHelmet": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 5,
+    "numHints": 65,
+    "truncated": false,
+    "counts": {
+      "3_BUFFER_VIEW_TARGET_MISSING": 65,
+      "2_UNUSED_OBJECT": 5
+    },
+    "firstErrors": []
+  },
+  "CarConcept": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {},
+    "firstErrors": []
+  },
+  "coast_rocks_02": {
+    "numErrors": 0,
+    "numWarnings": 1,
+    "numInfos": 0,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "1_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE": 1
+    },
+    "firstErrors": []
+  },
+  "rock_07": {
+    "numErrors": 0,
+    "numWarnings": 1,
+    "numInfos": 0,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "1_MESH_PRIMITIVE_GENERATED_TANGENT_SPACE": 1
+    },
+    "firstErrors": []
+  },
+  "Nemetona": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 2,
+    "numHints": 0,
+    "truncated": false,
+    "counts": {
+      "2_UNSUPPORTED_EXTENSION": 1,
+      "2_UNUSED_OBJECT": 1
+    },
+    "firstErrors": []
+  }
+}

@@ -1,0 +1,14 @@
+asset,split,mo_tag,mo_B,b_B,saved_B,saved_pct,attr_B,tex_B,geom_pct,static_proxy_pct,best_stream,best_B,b_decode_py_ms
+rock,dev,mo_cache_then_fetch_zlib6,93150,92222,928,0.99624,47504,1712173,0.65978,0.05009,mpara_cache_then_fetch_sg16,89186,126.03
+BoomBox,dev,mo_fetch_zlib6,26106,24245,1861,7.12863,32123,10404597,3.196,0.01779,pathB_raw_planes_zstd,24245,57.5
+Corset,dev,mo_raw_zstd,66900,60588,6312,9.43498,68291,12827578,4.66895,0.04869,pathB_raw_planes_zstd,60588,270.69
+foil,unseen,mo_raw_zstd,6311,6386,-75,-1.1884,2110,0,-0.89063,-0.89063,mo_raw_zstd,6311,28.49
+DamagedHelmet,unseen,mo_raw_zstd,76151,68403,7748,10.17452,55060,3213224,5.90499,0.23167,rawq16_zstd,67036,168.61
+Lantern,unseen,mo_raw_zlib6,21758,20181,1577,7.24791,29638,9329347,3.06833,0.01681,pathB_raw_planes_zstd,20181,61.55
+WaterBottle,unseen,mo_raw_zlib6,17981,15739,2242,12.46872,17511,8815517,6.31692,0.02533,pathB_raw_planes_zstd,15739,36.17
+AntiqueCamera,unseen,mo_cache_then_fetch_zlib6,105818,98145,7673,7.25113,98226,16738577,3.76046,0.04529,gate_planes_zlib6,94818,248.32
+Avocado,unseen,mo_raw_zlib6,3515,3372,143,4.06828,3799,8084902,1.95515,0.00177,gate_sg8,3181,5.09
+DragonAttenuation,unseen,mo_raw_zlib6,1369529,1348859,20670,1.50928,579157,580659,1.06071,0.81721,rawq16_zstd,1342261,2296.29
+ABeautifulGame,unseen,mo_cache_then_fetch_zstd,3138913,2610259,528654,16.84194,1508434,18930095,11.37539,2.2422,pathB_raw_planes_zstd,2610259,15986.44
+Fox,unseen,mo_spatial_sort_zstd,6547,10408,-3861,-58.97358,6067,26764,-30.60885,-9.80497,rawq16_zstd,4314,9.85
+CesiumMan,unseen,mo_cache_then_fetch_zlib6,31192,30291,901,2.88856,23534,157013,1.64638,0.42552,gate_planes_zlib6,29362,40.71

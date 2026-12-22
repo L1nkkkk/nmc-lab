@@ -1,0 +1,9 @@
+test_all_codecs_on_stress_suite (experiments.nsc12.tests.test_nsc12.NSC12Tests.test_all_codecs_on_stress_suite) ... ok
+test_corrupt_container_rejection (experiments.nsc12.tests.test_nsc12.NSC12Tests.test_corrupt_container_rejection) ... ok
+test_reproduce_index_cyclic_rotation_bug_and_fixes (experiments.nsc12.tests.test_nsc12.NSC12Tests.test_reproduce_index_cyclic_rotation_bug_and_fixes) ... ok
+test_strict_corner_and_winding_contracts (experiments.nsc12.tests.test_nsc12.NSC12Tests.test_strict_corner_and_winding_contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.281s
+
+OK

@@ -1,0 +1,9 @@
+mesh,vertices,faces,instances,best_meshopt,mo_B,b_B,saved_B,local_flips,local_new_deg
+King_Shared,29162,40480,2,cache_then_fetch_zlib6,129136,110007,19129,0,0
+Queen_Shared,20990,34368,2,bfs_f_zlib6,106412,95112,11300,0,0
+Chessboard,115200,92416,1,cache_then_fetch_zstd,292487,230675,61812,0,0
+Pawn_Top_Shared,1172,2208,16,gate_f_zlib6,7319,7588,-269,0,0
+Pawn_Body_Shared,25957,47232,16,bfs_f_zlib6,142480,118205,24275,0,0
+Castle_Shared,24838,30528,4,cache_then_fetch_zlib6,120601,103196,17405,0,0
+Knight_Shared,6435,11184,4,bfs_f_zlib6,39932,36858,3074,0,0
+Bishop_Shared,42360,74768,4,bfs_f_zlib6,236243,196167,40076,142,0

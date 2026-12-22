@@ -1,0 +1,58 @@
+{
+  "Beast.glb": {
+    "sha256": "fcc629bc498b73548e8f9291028b05bccd4f06d65d7dd41e73964a4200957407",
+    "bin_sha256": "d6e0df1127a9f960540b4280466a0efa82b6f92587fc3c54eddec7a9a909ef0b",
+    "all_binary_bytes_match_source": true
+  },
+  "Bunker.glb": {
+    "sha256": "e1aea1227492deedc10111f045a81f27132a8c5e8ceec6d5ccecbf6cbecde55d",
+    "bin_sha256": "12a2753bb651b50494e237c2dd2da10070cf286beac306b8a3354bc0b9f73141",
+    "all_binary_bytes_match_source": true
+  },
+  "FireDragon.glb": {
+    "sha256": "21d2bf633127557c52f1a9909c5c4fad85661afdf42e24cc2a1b40a7a5ce4b1c",
+    "bin_sha256": "169433d7e2caada0c3888507fd6bd3f5523e74c1c1953c69d86335859d7632e7",
+    "all_binary_bytes_match_source": true
+  },
+  "Gorilla.glb": {
+    "sha256": "65a4b3a7c81cadaf5b0e909058a7141420394329a27c06b1e03400fcb5e1eb73",
+    "bin_sha256": "668826a9a43cf4ebc6aa08339a19edf347ebdbf2a681a1d8ea86254b82dd4de1",
+    "all_binary_bytes_match_source": true
+  },
+  "Robot.glb": {
+    "sha256": "55218c1c4eb8eee148683a2830426e72a7f48c825c54db7b6fefc5cf1d8a47f9",
+    "bin_sha256": "b8c254e3a5cb3cfe3a9301cbb8d637caeffb4f63398754dd3b8331a54e23a2b5",
+    "all_binary_bytes_match_source": true
+  },
+  "SWAT.glb": {
+    "sha256": "5852b59ce3c5843ad398d423552350fe689ab48192dac387a048e3cd643c61cd",
+    "bin_sha256": "50ef652859b6697c056305292720d327d39624d70ee9da363cd7fb504dc4d87a",
+    "all_binary_bytes_match_source": true
+  },
+  "WarriorGirl.glb": {
+    "sha256": "189402868c152e42dd5b01ff078bbd82311f0308389569d24855ca3c9d96c792",
+    "bin_sha256": "fc924b6150c114b346f80a8363092d07af39f67d0631af8f40e7b3a7fb51daf5",
+    "all_binary_bytes_match_source": true
+  },
+  "Whirlwind.glb": {
+    "sha256": "cd4ac05510c262c31f385a8b37cd4486b6c62965aaebb1b7372b6f5588b2f08c",
+    "bin_sha256": "640a404946d59d796bb87d6a594a6d78b0437f4e74f59665630ed4751b66e133",
+    "all_binary_bytes_match_source": true
+  },
+  "Whirlwind-4K.glb": {
+    "sha256": "93e929d48e3274e5d4fd1450fd5399efb3be2c2260f293c42e53f46396c616c7",
+    "unchanged_views": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      49
+    ],
+    "texture_4k_count": 40
+  }
+}

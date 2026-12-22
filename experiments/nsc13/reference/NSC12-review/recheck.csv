@@ -1,0 +1,14 @@
+asset,vertices,faces,raw_3_bytes_mismatched,as_3_u16_mismatched,best_meshopt,mo_B,mo_sha16,mo_diff_B,mo_hash_match,b_B,b_sha16,b_diff_B,b_hash_match,q16_exact_both,cyclic_faces_exact_both,q16_flips,q16_new_deg,flips_area_ppm,asset_table_match
+rock,7914,14844,7914,0,mo_cache_then_fetch_zlib6,93150,f12032ec44958e46,0,True,92222,1e1b34b1574547bd,0,True,True,True,0,0,0.0,True
+BoomBox,3575,6036,3575,0,mo_fetch_zlib6,26106,c80f2a09e6ae638d,0,True,24245,cef392f76eb58784,0,True,True,True,0,0,0.0,True
+Corset,11505,18324,11505,0,mo_raw_zstd,66900,67e48a38564624a0,0,True,60588,d887b92aade2bd0c,0,True,True,True,0,0,0.0,True
+foil,2048,3844,2048,0,mo_raw_zstd,6311,c6e8d768e6f793f0,0,True,6386,f6feb67fb2754bf1,0,True,True,True,0,0,0.0,True
+DamagedHelmet,14556,15452,14556,0,mo_raw_zstd,76151,0763374cb8f59c6b,0,True,68403,c054ed2f5eba127a,0,True,True,True,0,0,0.0,True
+Lantern,4145,5394,4145,0,mo_raw_zlib6,21758,9a50bfca7d33efd6,0,True,20181,1ac30e8976d5557c,0,True,True,True,0,5,0.0,True
+WaterBottle,2549,4510,2549,0,mo_raw_zlib6,17981,dc6b20268037d048,0,True,15739,878c107eb4397ddf,0,True,True,True,0,0,0.0,True
+AntiqueCamera,21178,20066,21178,0,mo_cache_then_fetch_zlib6,105818,6a44a6a35b943734,0,True,98145,e09faa26557b9826,0,True,True,True,0,17,0.0,True
+Avocado,406,682,406,0,mo_raw_zlib6,3515,401755580a6090a4,0,True,3372,f93435c4f3fa3c91,0,True,True,True,0,0,0.0,True
+DragonAttenuation,139379,134995,139379,0,mo_raw_zlib6,1369529,6494b94dba7f9d11,0,True,1348859,03cf3340c1e7cc37,0,True,True,True,0,0,0.0,True
+ABeautifulGame,944100,1499072,944100,0,mo_cache_then_fetch_zstd,3138913,ebfa69149904d925,0,True,2610259,27d8bab5c4f12ec9,0,True,True,True,591,8,0.000231,True
+Fox,1728,576,1728,0,mo_spatial_sort_zstd,6547,9fc34b04c3367124,0,True,10408,e600774596157e43,0,True,True,True,0,0,0.0,True
+CesiumMan,3273,4672,3273,0,mo_cache_then_fetch_zlib6,31192,dfb91b8696ecb1cb,0,True,30291,3a8c5bcde6ce6d3a,0,True,True,True,0,0,0.0,True

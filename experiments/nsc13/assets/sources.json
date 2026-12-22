@@ -1,0 +1,284 @@
+{
+  "Whirlwind": {
+    "name": "Reap the Whirlwind",
+    "author": "TooManyDemons (https://sketchfab.com/toomanydemons)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/reap-the-whirlwind-297e1595d6cf4466bf5c7803db8c5bd8",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-064/297e1595d6cf4466bf5c7803db8c5bd8.glb",
+        "bytes": 42718736,
+        "sha256": "d8390f6c95f704b82f142f57d2943332a7116d3c4a9fa2c8e4f519a59c80d91a",
+        "file": "Whirlwind.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-064/297e1595d6cf4466bf5c7803db8c5bd8.glb"
+        ]
+      }
+    ]
+  },
+  "SWAT": {
+    "name": "SWAT operator",
+    "author": "Mateusz Woliński (https://sketchfab.com/jeandiz)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/swat-operator-9e82fabf26194896b5ad4a364d864eab",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-132/9e82fabf26194896b5ad4a364d864eab.glb",
+        "bytes": 31140020,
+        "sha256": "d33e1bb64ccf35ded1da1f46d3fe6545a38df3e45578105ef3d522b44ad478dc",
+        "file": "SWAT.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-132/9e82fabf26194896b5ad4a364d864eab.glb"
+        ]
+      }
+    ],
+    "credits": "SpatialNeglect / Mateusz Woliński. Clothing and tactical pieces by ErhanMatur, Bzovius, SrGeneroso, shedmon, Albin and Mayess. M4 by bobeer (CC BY), https://skfb.ly/6TsXs"
+  },
+  "WarriorGirl": {
+    "name": "Warrior Girl",
+    "author": "Ameer Studio (https://sketchfab.com/uchiha.321abc)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/warrior-girl-a3e85e9810b74cb2b39127dd414ce6ce",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-004/a3e85e9810b74cb2b39127dd414ce6ce.glb",
+        "bytes": 29154316,
+        "sha256": "f70b28b20708cf7d866f893de5327318523d2c24521821deea3c29a038b0d7f8",
+        "file": "WarriorGirl.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-004/a3e85e9810b74cb2b39127dd414ce6ce.glb"
+        ]
+      }
+    ]
+  },
+  "Beast": {
+    "name": "WN#0028 [BEAST] FREE game-ready model",
+    "author": "nottodayrender (https://sketchfab.com/nottodayrender)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/wn0028-beast-free-game-ready-model-05452cfd83bb436493c82770773597d9",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-000/05452cfd83bb436493c82770773597d9.glb",
+        "bytes": 9218072,
+        "sha256": "a3150a293749c3fc82a732bf9e52ed9893b8da7533be25d34c4283f27a035afc",
+        "file": "Beast.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-000/05452cfd83bb436493c82770773597d9.glb"
+        ]
+      }
+    ]
+  },
+  "FireDragon": {
+    "name": "fire dragon",
+    "author": "chengzijieczj (https://sketchfab.com/chengzijieczj)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/fire-dragon-cf745691e2734c94b7f416232c3d6955",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-142/cf745691e2734c94b7f416232c3d6955.glb",
+        "bytes": 19702644,
+        "sha256": "12087dd2d6502762778040d0c988c83c0d34d474cc367a180490275b027b075c",
+        "file": "FireDragon.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-142/cf745691e2734c94b7f416232c3d6955.glb"
+        ]
+      }
+    ]
+  },
+  "Gorilla": {
+    "name": "Proof of concept - Scifi Gorilla",
+    "author": "re1monsen (https://sketchfab.com/re1monsen)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/proof-of-concept-scifi-gorilla-85ea87d33e7b47e490e3c3215457fbf1",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-090/85ea87d33e7b47e490e3c3215457fbf1.glb",
+        "bytes": 27265280,
+        "sha256": "465adfbd761714e99d950f5bf8711e4440528945b856a6d2e82b804188c838f2",
+        "file": "Gorilla.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-090/85ea87d33e7b47e490e3c3215457fbf1.glb"
+        ]
+      }
+    ]
+  },
+  "Robot": {
+    "name": "Robot",
+    "author": "Daniel Gryningstjerna (https://sketchfab.com/dangry)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/robot-c46bd21f1d284ae0b4bda7ac577448c2",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-063/c46bd21f1d284ae0b4bda7ac577448c2.glb",
+        "bytes": 34662740,
+        "sha256": "5d05c2997539ce7f5a7cda49dda201f6daa4fabe6d2cdc053a116ea738f84c1f",
+        "file": "Robot.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-063/c46bd21f1d284ae0b4bda7ac577448c2.glb"
+        ]
+      }
+    ],
+    "credits": "Textures by @Heroinfather, animation by @Linkle"
+  },
+  "FlightHelmet": {
+    "name": "Flight Helmet",
+    "author": "Public / Gary Hsu",
+    "license": "CC0 1.0",
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/BabylonJS/Assets/881909ba06e6fb040ff7cd3df7f218e1bab7472e/meshes/flightHelmet.glb",
+        "bytes": 54913288,
+        "sha256": "f6bede09f3751f0a972fcc909579156835bdb811c938f88d6d5456f66d6e1372",
+        "file": "FlightHelmet.glb",
+        "mirrors": [
+          "https://raw.githubusercontent.com/BabylonJS/Assets/master/meshes/flightHelmet.glb"
+        ]
+      }
+    ]
+  },
+  "CarConcept": {
+    "name": "Car Concept",
+    "author": "Eric Chadwick / Darmstadt Graphics Group GmbH",
+    "license": "CC BY 4.0 + Khronos logo terms",
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/CarConcept/glTF-Binary/CarConcept.glb",
+        "bytes": 11778688,
+        "sha256": "c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b",
+        "file": "CarConcept.glb",
+        "mirrors": [
+          "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb"
+        ]
+      }
+    ]
+  },
+  "Bunker": {
+    "name": "Underground Bunker",
+    "author": "Bohdan Lvov (https://sketchfab.com/ostapblendercg)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/underground-bunker-720d2958484345d7b535554e14122b5c",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-136/720d2958484345d7b535554e14122b5c.glb",
+        "bytes": 61752824,
+        "sha256": "449a9ce9552c38df46c03a1c655acac28b79c82a1c8c186fe93e46b76b40c4ef",
+        "file": "Bunker.glb",
+        "mirrors": [
+          "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-136/720d2958484345d7b535554e14122b5c.glb"
+        ]
+      }
+    ]
+  },
+  "Nemetona": {
+    "name": "Nemetona_NatureBeauty",
+    "author": "JOJObrush (https://sketchfab.com/JOJObrush)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/nemetona-naturebeauty-c338180707ce4b7c9bb4d1c6d24843c0",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/mrdoob/three.js/4ce9a10145779c844d6c25c65c9c02a2e5fb81ea/examples/models/gltf/nemetona.glb",
+        "bytes": 3809460,
+        "sha256": "09a0740838bfed0cebccce99d159b0ce1f27441f788d732bb3412f82bf3797b2",
+        "file": "Nemetona.glb",
+        "mirrors": [
+          "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/nemetona.glb"
+        ]
+      }
+    ]
+  },
+  "coast_rocks_02": {
+    "name": "Coast Rocks 02",
+    "author": "Rob Tuytel, Rico Cilliers",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/coast_rocks_02",
+    "files": [
+      {
+        "file": "coast_rocks_02/coast_rocks_02_4k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/coast_rocks_02/coast_rocks_02_4k.gltf",
+        "bytes": 2810,
+        "sha256": "4055a8599eb4fe233a5c8fdc35892ae8a4f7bbc42ea4cd3ca6be601c92dfc42b"
+      },
+      {
+        "file": "coast_rocks_02/textures/coast_rocks_02_diff_4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/coast_rocks_02/coast_rocks_02_diff_4k.jpg",
+        "bytes": 10815091,
+        "sha256": "070f8e56a5e19325d8beeaaa70fd29f2c3d5267e7f89c33d36bdfe9edb5d3072"
+      },
+      {
+        "file": "coast_rocks_02/coast_rocks_02.bin",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_rocks_02/coast_rocks_02.bin",
+        "bytes": 35867060,
+        "sha256": "ed06872c8d06f415cde38f6093dc555b175e73b54838f8f16c163c9bdfca05be"
+      },
+      {
+        "file": "coast_rocks_02/textures/coast_rocks_02_nor_gl_4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/coast_rocks_02/coast_rocks_02_nor_gl_4k.jpg",
+        "bytes": 16053732,
+        "sha256": "4e57c4e62f972ae775c587558db7d00395335328dc438d3debcb382b2e335c53"
+      },
+      {
+        "file": "coast_rocks_02/textures/coast_rocks_02_arm_4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/coast_rocks_02/coast_rocks_02_arm_4k.jpg",
+        "bytes": 10432921,
+        "sha256": "5b67b2111a8117520d720315323c7bb3e096d03ae57d1ac3ebdc10a9b1d44c5e"
+      }
+    ]
+  },
+  "rock_07": {
+    "name": "Rock 07",
+    "author": "Jenelle van Heerden",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rock_07",
+    "files": [
+      {
+        "file": "rock_07/rock_07_4k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rock_07/rock_07_4k.gltf",
+        "bytes": 2979,
+        "sha256": "03f0a155776cc01a7fa490e3c7c3193c04da72ddc6ca17e5ed254ab7edfe4d25"
+      },
+      {
+        "file": "rock_07/rock_07.bin",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_07/rock_07.bin",
+        "bytes": 468936,
+        "sha256": "e4a532a6d6cf4a08c288f501b790f32cba0528136a29959ce774c3cd39369e7e"
+      },
+      {
+        "file": "rock_07/textures/rock_07_arm_4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_07/rock_07_arm_4k.jpg",
+        "bytes": 2308060,
+        "sha256": "e58597f48eda2e5bbc7bf8deaec1a61d050c655caef375d17e7b8d51c8e9be91"
+      },
+      {
+        "file": "rock_07/textures/rock_07_nor_gl_4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_07/rock_07_nor_gl_4k.jpg",
+        "bytes": 9934279,
+        "sha256": "6a3fd625213ba878f362caab2aa97ceb99b7f7069d3628ccfce328c5e74e9252"
+      },
+      {
+        "file": "rock_07/textures/rock_07_diff_4k.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_07/rock_07_diff_4k.jpg",
+        "bytes": 7671132,
+        "sha256": "cbd36cb09f28730c3e79fcc2fee35e35509be21cd89bf1220c2d4f0c90dabfcb"
+      }
+    ]
+  },
+  "Whirlwind4k": {
+    "name": "Reap the Whirlwind / author texture pack",
+    "author": "TooManyDemons (https://sketchfab.com/toomanydemons)",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/reap-the-whirlwind-297e1595d6cf4466bf5c7803db8c5bd8",
+    "files": [
+      {
+        "url": "https://dl.dropboxusercontent.com/s/3wxub20f096fil3/ReapTheWhirlwind_4k_Textures.zip",
+        "bytes": 421767520,
+        "sha256": "b34e1a37a519b43a183f085d7cae65d704e5e037486ea2f9fd5f22cb6521dc08",
+        "file": "Whirlwind4k.zip",
+        "mirrors": [
+          "https://www.dropbox.com/s/3wxub20f096fil3/ReapTheWhirlwind_4k_Textures.zip?dl=0"
+        ]
+      }
+    ]
+  }
+}
