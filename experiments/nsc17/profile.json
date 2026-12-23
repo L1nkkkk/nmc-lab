@@ -1,0 +1,28 @@
+{
+  "asset": "Whirlwind-4K",
+  "points": 131072,
+  "student": 128,
+  "explicit": 512,
+  "seeds": [
+    17,
+    43
+  ],
+  "steps": 4096,
+  "save_every": 256,
+  "warm": 10,
+  "probe": 36,
+  "geo_lr": 0.004,
+  "mat_lr": 0.004,
+  "explicit_lr": 0.004,
+  "batches": [
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262144
+  ],
+  "graphs": true,
+  "smoke_steps": 32,
+  "kd1_max_extra": 5
+}

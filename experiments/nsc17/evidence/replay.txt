@@ -1,0 +1,5 @@
+resident uses 22262 held 5539 movable 0.4767812490463257
+V1 3+4 versus 7 steps, max parameter difference 0.0
+KD2 3+4 versus 7 steps, max parameter difference 0.0
+KD3 3+4 versus 7 steps, max parameter difference 0.0
+PASS gradient isolation, UV derivative, integrity, replay and writer lock
