@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ctypes
+import sys
 import math
 from pathlib import Path
 from typing import Any
@@ -312,31 +313,33 @@ class PBRSceneRenderer:
 
     def upload_bc_compressed_mip_texture(self, width: int, height: int, mip_blocks: list[bytes], internal_fmt: int) -> gl.Texture:
         """Upload genuine hardware BC7/BC5/BC4 compressed mip levels directly into GPU VRAM (zero expansion!)."""
-        # Import ctypes OpenGL bindings via ctx.mglo or raw GL calls through moderngl / opengl32?
-        # ModernGL doesn't expose glCompressedTexImage2D directly on high-level Texture for BC7 mipmaps;
-        # we call WGL's glCompressedTexImage2D cleanly via ctypes!
+        # Resolve the compressed upload entry point in the active WGL or Linux GL context.
         tex = self.ctx.texture((width, height), 4)
         tex.filter = (gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR)
         tex.anisotropy = 8.0
         glo = tex.glo
 
-        gl_dll = ctypes.windll.opengl32
-        wglGetProcAddress = gl_dll.wglGetProcAddress
-        wglGetProcAddress.argtypes = [ctypes.c_char_p]
-        wglGetProcAddress.restype = ctypes.c_void_p
-
+        windows = sys.platform == "win32"
+        gl_dll = ctypes.windll.opengl32 if windows else ctypes.CDLL("libGL.so.1")
         GL_TEXTURE_2D = 0x0DE1
         GL_TEXTURE_MAX_LEVEL = 0x813D
         glBindTexture = gl_dll.glBindTexture
         glTexParameteri = gl_dll.glTexParameteri
 
-        ptr_comp = wglGetProcAddress(b"glCompressedTexImage2D")
-        assert ptr_comp, "glCompressedTexImage2D unavailable in active GL context"
-        proto = ctypes.WINFUNCTYPE(
-            None, ctypes.c_uint, ctypes.c_int, ctypes.c_uint, ctypes.c_int, ctypes.c_int,
-            ctypes.c_int, ctypes.c_int, ctypes.c_void_p,
-        )
-        glCompressedTexImage2D = proto(ptr_comp)
+        signature = (ctypes.c_uint, ctypes.c_int, ctypes.c_uint, ctypes.c_int,
+                     ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_void_p)
+        if windows:
+            resolve = gl_dll.wglGetProcAddress
+            resolve.argtypes = [ctypes.c_char_p]
+            resolve.restype = ctypes.c_void_p
+            address = resolve(b"glCompressedTexImage2D")
+            if address in (None, 0, 1, 2, 3, ctypes.c_void_p(-1).value):
+                raise RuntimeError("glCompressedTexImage2D unavailable")
+            glCompressedTexImage2D = ctypes.WINFUNCTYPE(None, *signature)(address)
+        else:
+            glCompressedTexImage2D = gl_dll.glCompressedTexImage2D
+            glCompressedTexImage2D.argtypes = signature
+            glCompressedTexImage2D.restype = None
 
         glBindTexture(GL_TEXTURE_2D, glo)
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, len(mip_blocks) - 1)

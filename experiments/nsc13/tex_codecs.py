@@ -387,7 +387,8 @@ def encode_fntc_b0_slot(
             with torch.no_grad():
                 g0.clamp_(-255.0 / 512.0, 0.5)
                 g1.clamp_(-255.0 / 512.0, 0.5)
-    torch.cuda.synchronize()
+    if torch.device(device).type == "cuda":
+        torch.cuda.synchronize(device)
     train_s = time.perf_counter() - t0
 
     # Quantize to RGBA8 and build full mip chains + real block encode/decode
