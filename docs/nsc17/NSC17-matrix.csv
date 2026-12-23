@@ -1,0 +1,65 @@
+id,status,phase,asset,case,seed,source_F,draw_cap_pct,draw_cap_F,initial_mesh,geometry,normal_material,sign_condition,appearance_to_geometry,paired_controls
+R01,proposed,P0,Whirlwind-4K,full,na,173371,100.0,173371,original,Q16_oct8,source_BC5,na,na,
+R02,proposed,P0,Whirlwind-4K,full+,na,173371,100.0,173371,original,Q16_oct8_paid_repairs,source_BC5,na,na,full
+R03,proposed,P0,Beast,full,na,83450,100.0,83450,original,Q16_oct8,source_BC5,na,na,
+R04,proposed,P0,Beast,full+,na,83450,100.0,83450,original,Q16_oct8_paid_repairs,source_BC5,na,na,full
+R05,proposed,P0,SWAT,full,na,106711,100.0,106711,original,Q16_oct8,source_BC5,na,na,
+R06,proposed,P0,SWAT,full+,na,106711,100.0,106711,original,Q16_oct8_paid_repairs,source_BC5,na,na,full
+R07,proposed,P0,WarriorGirl,full,na,77341,100.0,77341,original,Q16_oct8,source_BC5,na,na,
+R08,proposed,P0,WarriorGirl,full+,na,77341,100.0,77341,original,Q16_oct8_paid_repairs,source_BC5,na,na,full
+R09,proposed,P0,FireDragon,full,na,235124,100.0,235124,original,Q16_oct8,source_BC5,na,na,
+R10,proposed,P0,FireDragon,full+,na,235124,100.0,235124,original,Q16_oct8_paid_repairs,source_BC5,na,na,full
+R11,proposed,P1,Whirlwind-4K,D,na,173371,12.5,21671,direct,fixed,source_BC5,na,na,
+R12,proposed,P1,Whirlwind-4K,R,na,173371,12.5,21671,direct,fixed,rebaked_BC5,na,na,D
+R13,proposed,P1,Whirlwind-4K,AR,na,173371,12.5,21671,adaptive,fixed,rebaked_BC5,na,na,R
+R14,proposed,P1,Whirlwind-4K,D,na,173371,25.0,43342,direct,fixed,source_BC5,na,na,
+R15,proposed,P1,Whirlwind-4K,R,na,173371,25.0,43342,direct,fixed,rebaked_BC5,na,na,D
+R16,proposed,P1,Whirlwind-4K,AR,na,173371,25.0,43342,adaptive,fixed,rebaked_BC5,na,na,R
+R17,proposed,P1,Whirlwind-4K,D,na,173371,50.0,86685,direct,fixed,source_BC5,na,na,
+R18,proposed,P1,Whirlwind-4K,R,na,173371,50.0,86685,direct,fixed,rebaked_BC5,na,na,D
+R19,proposed,P1,Whirlwind-4K,AR,na,173371,50.0,86685,adaptive,fixed,rebaked_BC5,na,na,R
+R20,proposed,P1,Beast,D,na,83450,12.5,10431,direct,fixed,source_BC5,na,na,
+R21,proposed,P1,Beast,R,na,83450,12.5,10431,direct,fixed,rebaked_BC5,na,na,D
+R22,proposed,P1,Beast,AR,na,83450,12.5,10431,adaptive,fixed,rebaked_BC5,na,na,R
+R23,proposed,P1,Beast,D,na,83450,25.0,20862,direct,fixed,source_BC5,na,na,
+R24,proposed,P1,Beast,R,na,83450,25.0,20862,direct,fixed,rebaked_BC5,na,na,D
+R25,proposed,P1,Beast,AR,na,83450,25.0,20862,adaptive,fixed,rebaked_BC5,na,na,R
+R26,proposed,P1,Beast,D,na,83450,50.0,41725,direct,fixed,source_BC5,na,na,
+R27,proposed,P1,Beast,R,na,83450,50.0,41725,direct,fixed,rebaked_BC5,na,na,D
+R28,proposed,P1,Beast,AR,na,83450,50.0,41725,adaptive,fixed,rebaked_BC5,na,na,R
+R29,proposed,P2a,Whirlwind-4K,E0,17,173371,25.0,43342,frozen_P1_selection,free_vertices,explicit_BC5,0,0,
+R30,proposed,P2a,Whirlwind-4K,E1,17,173371,25.0,43342,frozen_P1_selection,free_vertices,explicit_BC5,0,1,E0
+R31,proposed,P2a,Whirlwind-4K,V0,17,173371,25.0,43342,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,0,
+R32,proposed,P2a,Whirlwind-4K,V1,17,173371,25.0,43342,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,1,V0 E1
+R33,proposed,P2a,Whirlwind-4K,E0,43,173371,25.0,43342,frozen_P1_selection,free_vertices,explicit_BC5,0,0,
+R34,proposed,P2a,Whirlwind-4K,E1,43,173371,25.0,43342,frozen_P1_selection,free_vertices,explicit_BC5,0,1,E0
+R35,proposed,P2a,Whirlwind-4K,V0,43,173371,25.0,43342,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,0,
+R36,proposed,P2a,Whirlwind-4K,V1,43,173371,25.0,43342,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,1,V0 E1
+R37,proposed,P2a,Beast,E0,17,83450,25.0,20862,frozen_P1_selection,free_vertices,explicit_BC5,0,0,
+R38,proposed,P2a,Beast,E1,17,83450,25.0,20862,frozen_P1_selection,free_vertices,explicit_BC5,0,1,E0
+R39,proposed,P2a,Beast,V0,17,83450,25.0,20862,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,0,
+R40,proposed,P2a,Beast,V1,17,83450,25.0,20862,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,1,V0 E1
+R41,proposed,P2a,Beast,E0,43,83450,25.0,20862,frozen_P1_selection,free_vertices,explicit_BC5,0,0,
+R42,proposed,P2a,Beast,E1,43,83450,25.0,20862,frozen_P1_selection,free_vertices,explicit_BC5,0,1,E0
+R43,proposed,P2a,Beast,V0,43,83450,25.0,20862,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,0,
+R44,proposed,P2a,Beast,V1,43,83450,25.0,20862,frozen_P1_selection,free_vertices,fixed_BC5_residual,1,1,V0 E1
+R45,proposed,P2b,Whirlwind-4K,G00,17,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,0,
+R46,proposed,P2b,Whirlwind-4K,G01,17,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,1,G00
+R47,proposed,P2b,Whirlwind-4K,G10,17,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,0,G00
+R48,proposed,P2b,Whirlwind-4K,G11,17,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,1,G10 G01 V1
+R49,proposed,P2b,Whirlwind-4K,N11,17,173371,25.0,43342,frozen_P1_selection,MLP_normal,fixed_BC5_residual,1,1,G11
+R50,proposed,P2b,Whirlwind-4K,G00,43,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,0,
+R51,proposed,P2b,Whirlwind-4K,G01,43,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,1,G00
+R52,proposed,P2b,Whirlwind-4K,G10,43,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,0,G00
+R53,proposed,P2b,Whirlwind-4K,G11,43,173371,25.0,43342,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,1,G10 G01 V1
+R54,proposed,P2b,Whirlwind-4K,N11,43,173371,25.0,43342,frozen_P1_selection,MLP_normal,fixed_BC5_residual,1,1,G11
+R55,proposed,P2b,Beast,G00,17,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,0,
+R56,proposed,P2b,Beast,G01,17,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,1,G00
+R57,proposed,P2b,Beast,G10,17,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,0,G00
+R58,proposed,P2b,Beast,G11,17,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,1,G10 G01 V1
+R59,proposed,P2b,Beast,N11,17,83450,25.0,20862,frozen_P1_selection,MLP_normal,fixed_BC5_residual,1,1,G11
+R60,proposed,P2b,Beast,G00,43,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,0,
+R61,proposed,P2b,Beast,G01,43,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,0,1,G00
+R62,proposed,P2b,Beast,G10,43,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,0,G00
+R63,proposed,P2b,Beast,G11,43,83450,25.0,20862,frozen_P1_selection,MLP_xyz,fixed_BC5_residual,1,1,G10 G01 V1
+R64,proposed,P2b,Beast,N11,43,83450,25.0,20862,frozen_P1_selection,MLP_normal,fixed_BC5_residual,1,1,G11
