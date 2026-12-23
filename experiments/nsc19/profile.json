@@ -1,0 +1,16 @@
+{
+    "id": "nsc19-shift-cage-v1",
+    "assets": ["Beast", "Whirlwind-4K", "FireDragon", "WarriorGirl", "SWAT"],
+    "dev": ["Beast", "Whirlwind-4K"],
+    "arms": ["A", "B", "BC", "C", "D", "E", "F", "S", "H"],
+    "caps": [0.125, 0.25, 0.5, 0.85, 1.0],
+    "primary_grid": 1536, "small_grid": 768,
+    "train_poses": [0.0, 0.011, 0.31, 0.321, 0.45, 0.461, 0.735, 0.746],
+    "test_poses": [0.137, 0.413, 0.687, 0.913, 0.164, 0.542, 0.869],
+    "seeds": [1901, 1902],
+    "warm": 384, "steps": 2048, "refit": 192, "rays": 4096, "texels": 16384,
+    "refresh": 12, "log_every": 48, "checkpoint": 192, "samples": 100000,
+    "gates": {"ppm": 500, "angle": 4, "roi_db": 32, "iou": 0.99, "edge": 0.90},
+    "train_limits": {"tail": 0.075, "silhouette": 0.06, "fold": 0.0002, "time": 0.012},
+    "lr": {"grid": 0.003, "head": 0.002, "cage": 0.007, "geo": 0.0006, "refit": 0.0005}
+}
