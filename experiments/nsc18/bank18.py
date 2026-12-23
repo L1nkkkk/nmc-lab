@@ -150,24 +150,54 @@ def test_cli(cli, folder):
         Image.fromarray(im).save(small / f"t{i}.png")
         items.append(dict(id=i, w=256, h=256, swizzle=ch, srgb=i == 0))
     saved, _, _, _ = ntc(cli, small, items, 4, 1024)
+    rows = []
     for m in items:
+        with Image.open(saved / f"t{m['id']}.png") as im:
+            mode = im.mode
         img = read_png(saved, m)
         require(img.shape == (256, 256, 4), "ntc probe shape")
+        # Check values as well as shape. Constant channels are deliberately distinct.
+        for i, ch in enumerate(m["swizzle"]):
+            target = (55, 162, 215, 240)[i]
+            plane = img[:, :, i].astype("f4")
+            rows.append(
+                dict(
+                    swizzle=m["swizzle"],
+                    png_mode=mode,
+                    channel=ch,
+                    target=target,
+                    mean=float(plane.mean()),
+                    mae=float(np.abs(plane - target).mean()),
+                )
+            )
+    dump(folder / "ntc_check.csv", rows)
+    require(all(row["mae"] < 32 for row in rows), "NTC channel values disagree with probe, see ntc_check.csv")
 
 
 def read_png(saved, m):
     with Image.open(saved / f"t{m['id']}.png") as im:
         require(im.size == (m["w"], m["h"]), "NTC shape")
-        n = len(m["swizzle"])
-        pix = np.asarray(im)
-        if pix.ndim == 2:
-            pix = pix[:, :, None]
-        require(pix.dtype == np.uint8 and pix.shape[2] >= n, "NTC missing channels")
-        a = np.full((im.height, im.width, 4), 255, "u1")
-        a[:, :, :n] = pix[:, :, :n]
-        if n == 1:
-            a[:, :, 1:3] = pix[:, :, :1]
-        return a
+        # NVIDIA RTXNTC 0.10.1b, tools/cli/Utils.cpp SavePNG. Two components
+        # are GREY_ALPHA. LodePNG may losslessly optimize any of the four
+        # layouts to indexed color, grayscale or a transparency key.
+        ch = m["swizzle"]
+        require(
+            im.format == "PNG" and im.mode in ("1", "L", "LA", "P", "RGB", "RGBA"),
+            "unexpected NTC image format",
+        )
+        require(ch in ("R", "RG", "RGB", "RGBA"), "unknown NTC swizzle")
+        rgba = np.array(im.convert("RGBA"), dtype=np.uint8, copy=True)
+        if ch in ("R", "RG"):
+            require(
+                np.array_equal(rgba[..., 0], rgba[..., 1]) and np.array_equal(rgba[..., 0], rgba[..., 2]),
+                "NTC expected grayscale",
+            )
+        if ch == "RG":
+            rgba[..., 1] = rgba[..., 3]
+            rgba[..., 2] = 255
+        if ch != "RGBA":
+            rgba[..., 3] = 255
+        return rgba
 
 
 def ntc(cli, folder, items, bpp, steps):
@@ -338,9 +368,7 @@ def build_bank(src, root, bpp, steps, rb, cli, unit):
 
 def attach(sc, root):
     d = read(root / "layout.json")
-    lut = {
-        m["id"]: (root / f"g{j:02}" / "decoded", m) for j, x in enumerate(d["sets"]) for m in x["images"]
-    }
+    lut = {m["id"]: (root / f"g{j:02}" / "decoded", m) for j, x in enumerate(d["sets"]) for m in x["images"]}
     require(len(lut) == len(sc.images), "wrong coverage")
 
     def decode(i):

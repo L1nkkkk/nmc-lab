@@ -1,8 +1,8 @@
 # NSC 18b · 控制笼、真实 RTXNTC 与残差计费
 
-[本机执行单](AGENT.md) · [固定参数](profile.json) · [队列和复核规则](jobs18.py) · [数据回传](publish18.py)
+[补跑 75 项](RETRY.md) · [210 项阶段评审](../../docs/analysis/nsc18b-210/README.md) · [本机执行单](AGENT.md) · [固定参数](profile.json) · [队列和复核规则](jobs18.py) · [数据回传](publish18.py)
 
-从 NSC 17 的提交 4b01c6459cb7f923a319b70e9af9acf6b08df88a 继续。只增加 experiments/nsc18。正式目标机为 Windows x64、RTX 5060 Ti 16 GB。沿用 NSC 13–17 的数据协议、渲染器和工具。需要完整仓库及本地授权 GLB。
+最初从 NSC 17 的提交 4b01c6459cb7f923a319b70e9af9acf6b08df88a 继续。本补丁从结果 ff912ad6c1d46885e4fbb46e3b86ec06845762fe 派生。正式目标机为 Windows x64、RTX 5060 Ti 16 GB。沿用 NSC 13–17 的数据协议、渲染器和工具。需要完整仓库及本地授权 GLB。
 
 本轮由脚本固定对照和数据字段。本机只执行、记录、验证和推送，Astra 收到记录后再按以下问题做分析。结果目录不含结论。
 
@@ -83,3 +83,9 @@ Beast、Whirlwind-4K、WarriorGirl、FireDragon、SWAT。每个文件必须通�
 ## 复现边界
 
 云端 Linux CPU 与软件 OpenGL 已验证缩小版 Beast 队列、回执损坏后恢复、表格导出及拒绝非正式推送。五资产的几何基线和传统重烘焙另做了输入预检。正式 RTXNTC、Windows、CUDA 和 GPU 时间查询要以本机回传为准。运行方式及发布命令见 [AGENT.md](AGENT.md)。
+
+### 补跑说明
+
+[官方 SavePNG](https://github.com/NVIDIA-RTX/RTXNTC/blob/8311b54b4ae6ff54e488799f18ffd12b40e7742d/tools/cli/Utils.cpp#L80-L115) 将双通道写成灰度与透明度，LodePNG 还可以自动选用调色板和透明度表。旧版直接读取数组，索引色会被读成单通道索引。现在先还原颜色和透明度，再按清单重建逻辑通道。除尺寸之外，自检对四组 10 个分量执行已知常量的误差检查。使用官方锁定的 LodePNG d398e0f1 与相同的四种 PNG 布局生成纯色、少色和多色的 12 个样例，修复后逻辑分量逐值匹配。Windows 正式 CLI 仍须运行自检。
+
+--reuse 只允许对应于已发布回执清单的 210 项，读取旧目录的实际文件并核对依赖与散列。剩余 75 项写进全新目录。合并记录的 jobs.csv 中 reused 和 origin_commit 区分证据来源，protocol.json 保留两次运行的提交与身份，telemetry.csv 分 prior 和 current。校验失败不能自动降级重算旧数据。完整队列、原实验组和数值阈值未改。

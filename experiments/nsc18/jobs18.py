@@ -244,6 +244,15 @@ def telemetry(a, stop, active):
             stop.wait(3)
 
 
+def inherited(a, k):
+    prior = getattr(a, "prior", None)
+    return prior is not None and k in prior.hashes
+
+
+def job_root(a, k):
+    return a.prior.root if inherited(a, k) else a.out
+
+
 def verify(a, plan, env, key, partial=False):
     rows = []
     parents = {}
@@ -251,12 +260,27 @@ def verify(a, plan, env, key, partial=False):
     require(read(a.out / "gate.json")["status"] == ("CPU_SMOKE" if a.smoke else "GPU_PASS"), "gate status")
     for j in plan:
         k = j["id"]
-        f = a.out / k
+        origin = job_root(a, k)
+        f = origin / k
+        if inherited(a, k):
+            require(
+                progress["jobs"].get(k) == "DONE" and sha(f / "done.json") == a.prior.hashes[k],
+                "prior receipt no longer matches " + k,
+            )
         if progress["jobs"].get(k) != "DONE":
             require(partial, "incomplete " + k)
             continue
         vals = [parents[d] for d in j["deps"]]
-        r = receipt(a.out, f, key, vals)
+        r = receipt(origin, f, a.prior.key if inherited(a, k) else key, vals)
+        if j["op"] == "ntc":
+            with (f / "ntc_check.csv").open(encoding="utf8", newline="") as stream:
+                observations = list(csv.DictReader(stream))
+            require(
+                [(z["swizzle"], z["channel"]) for z in observations]
+                == [(s, c) for s in ("RGB", "RG", "R", "RGBA") for c in s]
+                and all(0 <= float(z["mae"]) < 32 for z in observations),
+                "NTC channel sanity mismatch",
+            )
         parents[k] = sha(f / "done.json")
         v = r["value"]
         if j["op"] == "render":

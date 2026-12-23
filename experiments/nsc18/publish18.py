@@ -1,7 +1,7 @@
 """Export machine records only. --push is explicit and only permits an isolated result ref."""
 
 from jobs18 import *
-import re, argparse
+import re, argparse, repair18
 from collections import defaultdict
 from types import SimpleNamespace
 
@@ -13,6 +13,7 @@ TABLES = {
     "uv",
     "sets",
     "images",
+    "ntc_check",
     "coverage",
     "search",
     "corrected",
@@ -40,7 +41,7 @@ def load_rows(p):
         return list(csv.DictReader(f))
 
 
-def export(root, dst, allow_smoke=False):
+def export(root, dst, allow_smoke=False, reuse=None):
     source = read(root / "identity.json")
     p = read(root / "progress.json")
     require(p["status"] in ("MEASURED", "PARTIAL"), "wait for the queue to stop")
@@ -56,6 +57,8 @@ def export(root, dst, allow_smoke=False):
         eval_times=[0.137] if env["smoke"] else env["protocol"]["pose_times"],
         reps=env["protocol"]["reps"],
     )
+    a.reuse = reuse
+    repair18.attach(a, plan, env, publish=True)
     verify(a, plan, env, key, partial=p["status"] == "PARTIAL")
     verdict = read(root / "verified.json")
     require(verdict["verified"] == p["completed"], "count mismatch")
@@ -63,10 +66,12 @@ def export(root, dst, allow_smoke=False):
     shots = {}
     for j in plan:
         k = j["id"]
-        f = root / k
+        f = job_root(a, k) / k
         status = p["jobs"][k]
         require(j["op"] in FIELDS, "unexpected job type")
         state = dict(job=k, op=j["op"], status=status, dependencies="|".join(j["deps"]))
+        state["origin_commit"] = repair18.ORIGINAL if inherited(a, k) else env["source_commit"]
+        state["reused"] = int(inherited(a, k))
         if status != "DONE":
             if status == "FAILED" and (f / "error.json").exists():
                 err = read(f / "error.json")
@@ -88,6 +93,13 @@ def export(root, dst, allow_smoke=False):
             tmp["draws"].extend(dict(job=k, sample=i, draw_ms=t) for i, t in enumerate(times))
         if j["op"] == "reference":
             shots[k] = read(f / "cameras.json")
+    if a.prior:
+        old = repair18.RECORD_DIR / "telemetry.csv"
+        require(
+            sha(old) == read(repair18.RECORD_DIR / "manifest.json")["files"]["telemetry.csv"]["sha256"],
+            "published telemetry changed",
+        )
+        tmp["telemetry"].extend(dict(run="prior", **r) for r in load_rows(old))
     if (root / "gpu.csv").exists():
         # No host identifiers, local paths or unrestricted command output.
         for r in load_rows(root / "gpu.csv"):
@@ -96,7 +108,7 @@ def export(root, dst, allow_smoke=False):
             keys = ("gpu_pct", "mem_ctl_pct", "used_MiB", "watts", "clock_MHz", "temp_C")
             if not all(re.fullmatch(r"[0-9.]+|\[?N/A\]?", r.get(k) or "") for k in keys):
                 continue
-            tmp["telemetry"].append({k: r[k] for k in ["utc", "job", *keys]})
+            tmp["telemetry"].append(dict(run="current", **{k: r[k] for k in ["utc", "job", *keys]}))
     require(not dst.exists() or not any(dst.iterdir()), "refusing to overwrite export")
     dst.mkdir(exist_ok=True, parents=True)
     for keyname, rows in tmp.items():
@@ -141,6 +153,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--push", action="store_true")
+    p.add_argument("--reuse", type=Path)
     p.add_argument("--local", type=Path)
     p.add_argument("--allow-partial", action="store_true")
     a = p.parse_args()
@@ -153,7 +166,7 @@ def main():
             "use --allow-partial for an incomplete record",
         )
         if a.local:
-            print(export(root, a.local.resolve(), True))
+            print(export(root, a.local.resolve(), True, a.reuse))
             return
         require(not src["smoke"] and src["device"].lower().endswith("5060 ti"), "refuse nonformal push")
         require(git("rev-parse", "HEAD") == src["source_commit"], "wrong source checkout")
@@ -173,7 +186,9 @@ def main():
         branch = "refs/heads/" + runid
         require(not git("ls-remote", "--heads", "origin", branch), "existing branch")
         dest = ROOT / rel
-        v = export(root, dest)
+        if "reuse" in src:
+            require(read(root / "progress.json")["completed"] > 210, "no new data to publish")
+        v = export(root, dest, reuse=a.reuse)
         files = [rel + "/" + p.name for p in sorted(dest.iterdir())]
         git("add", "--", *files)
         require(

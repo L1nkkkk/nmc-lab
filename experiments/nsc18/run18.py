@@ -2,13 +2,13 @@
 
 from jobs18 import *
 import argparse, gc
-import bank18 as B, geo18 as G, judge18 as J
+import bank18 as B, geo18 as G, judge18 as J, repair18
 
 
 def configure(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["all", "check", "verify", "smoke", "verify-smoke", "plan"])
-    for k in ["lib", "ready", "out", "ntc"]:
+    for k in ["lib", "ready", "out", "ntc", "reuse"]:
         p.add_argument("--" + k, type=Path)
     a = p.parse_args(argv)
     z = a.profile = read(HERE / "profile.json")
@@ -95,7 +95,7 @@ class Queue:
                 path,
                 j["bpp"],
                 a.profile["ntc_steps"],
-                home / "normal" if j["rb"] else None,
+                job_root(a, name + "/normal") / name / "normal" if j["rb"] else None,
                 a.ntc,
                 part,
             )
@@ -104,7 +104,7 @@ class Queue:
             return G.build(a, src, mo, path, j["cap"], j["tag"], prev)
 
         def value(key):
-            return read(a.out / key / "done.json")["value"]
+            return read(job_root(a, key) / key / "done.json")["value"]
 
         if op == "selection":
             score = [(value(x)["train_score"], x) for x in j["deps"]]
@@ -119,7 +119,12 @@ class Queue:
             tag = key.split("-", 1)[1]
             return probe(a, src, mo, path, home / key / "shape.n18", tag, j["cap"])
         mesh = j["mesh"]
-        f = home / "geometry" / (mesh + ".n17") if mesh in ("full", "half") else home / mesh / "shape.n18"
+        mesh_home = job_root(a, name + "/eval-" + mesh) / name
+        f = (
+            mesh_home / "geometry" / (mesh + ".n17")
+            if mesh in ("full", "half")
+            else mesh_home / mesh / "shape.n18"
+        )
         if op == "surface":
             return G.evaluate_mesh(src, mo, f, path, a, j.get("cap"), j.get("tag"))
         if op != "render":
@@ -128,7 +133,9 @@ class Queue:
         bank = value(j["deps"][2])
         rec = G.decode_geo(f, mo)
         require(sha(f) == base["mesh_sha"] and count(rec) == base["draw_F"], "geometry identity")
-        y = self.judge.evaluate(path, rec, home / j["bank"], home / "B0", path.name)
+        ref = job_root(a, name + "/B0") / name / "B0"
+        material = job_root(a, name + "/" + j["bank"]) / name / j["bank"]
+        y = self.judge.evaluate(path, rec, material, ref, path.name)
         g = a.profile["gates"]
         return dict(
             asset=name,
@@ -164,8 +171,15 @@ def run(a):
         return 0
     require(sys.flags.optimize == 0, "Python -O disabled checks")
     root = a.out
+    if a.reuse is not None:
+        prev = a.reuse.resolve(strict=True)
+        require(
+            prev != root and prev not in root.parents and root not in prev.parents,
+            "original and output directories must be separate",
+        )
     with exclusive(root):
         env = environment(a)
+        repair18.attach(a, plan, env)
         key = digest(dict(env=env, plan=plan))
         if (root / "identity.json").exists():
             require(
@@ -191,6 +205,15 @@ def run(a):
         save(root / "gate.json", dict(status=gate, identity=key, gl=gl))
         if a.action == "check":
             print(gate)
+            if a.prior:
+                probe = root / "ntc-check"
+
+                def check_ntc():
+                    B.test_cli(a.ntc, probe)
+                    return dict(binary=sha(a.ntc))
+
+                unit(root, probe, key, [], check_ntc)
+                print("NTC_PASS", probe / "ntc_check.csv", flush=True)
             return 0
         queue = Queue(a, key)
         jobs = {}
@@ -218,6 +241,10 @@ def run(a):
             for i, j in enumerate(plan):
                 k = active[0] = j["id"]
                 path = root / k
+                if inherited(a, k):
+                    jobs[k] = "DONE"
+                    hashes[k] = a.prior.hashes[k]
+                    continue
                 if any(jobs[d] != "DONE" for d in j["deps"]):
                     jobs[k] = "BLOCKED"
                     progress("RUNNING")

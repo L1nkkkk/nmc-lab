@@ -34,9 +34,12 @@ def main():
     p.add_argument("--ready", type=Path, required=True)
     p.add_argument("--out", type=Path, default=ROOT / "runs" / "18b")
     p.add_argument("--ntc", type=Path)
+    p.add_argument("--reuse", type=Path)
     p.add_argument("--fetch-ntc", action="store_true")
     p.add_argument("--background", action="store_true")
-    p.add_argument("--verify", action="store_true")
+    stage = p.add_mutually_exclusive_group()
+    stage.add_argument("--verify", action="store_true")
+    stage.add_argument("--check", action="store_true")
     a = p.parse_args()
     cache = ROOT / "runs" / "vendor18"
     if a.ntc is not None and not a.ntc.is_file():
@@ -51,7 +54,7 @@ def main():
         sys.executable,
         "-u",
         str(Path(__file__).with_name("run18.py")),
-        "verify" if a.verify else "all",
+        "verify" if a.verify else ("check" if a.check else "all"),
         "--lib",
         str(a.lib.resolve(strict=True)),
         "--ready",
@@ -61,6 +64,8 @@ def main():
     ]
     if a.ntc:
         args += ["--ntc", str(a.ntc.resolve())]
+    if a.reuse:
+        args += ["--reuse", str(a.reuse.resolve(strict=True))]
     if not a.background:
         return subprocess.call(args, cwd=ROOT)
     directory = ROOT / "runs" / "logs18"
