@@ -1,0 +1,74 @@
+{
+  "format": "NSC18b-v1",
+  "assets": [
+    "Beast",
+    "Whirlwind-4K",
+    "WarriorGirl",
+    "FireDragon",
+    "SWAT"
+  ],
+  "cages": [
+    "Beast",
+    "Whirlwind-4K"
+  ],
+  "caps": [
+    0.125,
+    0.25
+  ],
+  "methods": [
+    "flat0",
+    "flat1",
+    "loop0",
+    "loop1",
+    "pn0",
+    "pn1",
+    "loop_safe",
+    "pn_safe",
+    "loop_safe_uv",
+    "pn_safe_uv",
+    "alt_loop_safe",
+    "alt_pn_safe"
+  ],
+  "matched_ntc": [
+    "loop_safe",
+    "pn_safe",
+    "loop_safe_uv",
+    "pn_safe_uv",
+    "alt_loop_safe",
+    "alt_pn_safe"
+  ],
+  "rates": [
+    2,
+    4
+  ],
+  "ntc_steps": 10000,
+  "uv_steps": 256,
+  "samples": 100000,
+  "pose_times": [
+    0.137,
+    0.413,
+    0.687,
+    0.913,
+    0.164,
+    0.542,
+    0.869
+  ],
+  "reps": 48,
+  "render": [
+    3840,
+    2160
+  ],
+  "gates": {
+    "p99_ppm": 500,
+    "angle_deg": 4,
+    "roi_db": 32,
+    "iou": 0.99,
+    "edge": 0.9
+  },
+  "residual_ppm": [
+    100,
+    300,
+    600
+  ],
+  "prediction_steps": 1024
+}
