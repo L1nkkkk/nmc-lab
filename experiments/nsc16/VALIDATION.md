@@ -1,5 +1,7 @@
 # NSC 16 云端校验记录
 
+此页保留首版 CPU 预检的历史记录。后续针对正式视角的修复、原生 4K 复核和新增测试见 [相机协议 v2](CAMERAS.md)。
+
 **状态为 CPU_ONLY，正式训练 0 / 54。** 目标是验证脚本能识别错误，支持 Windows 本地 Agent 继续做显卡验证。云端使用 Linux、PyTorch 2.8 CPU、g++、EGL 和 llvmpipe。未执行 Windows、MSVC、WGL、CUDA 或原生 NVIDIA RTXNTC。此处没有可用于预测移动设备性能的时间数据。
 
 ## 实际跑过的检查

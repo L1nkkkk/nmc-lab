@@ -1,0 +1,7 @@
+asset,mode,pose,direction,samples,nearest_deg,ordered_face_deg,over170,over170_diff_id,top_material,top_count
+WarriorGirl,full,0.25,fwd,100000,20.014430236167325,0.01393086341504128,11107,11107,Mat_YuiKimura.001_t_sshair01_bc.bmp,11107
+WarriorGirl,full,0.25,rev,100000,19.88754567794472,0.013944370268903853,11031,11031,Mat_YuiKimura.001_t_sshair01_bc.bmp,11030
+WarriorGirl,full,0.65,fwd,100000,19.548856162009443,0.014089542192555982,10847,10847,Mat_YuiKimura.001_t_sshair01_bc.bmp,10847
+WarriorGirl,full,0.65,rev,100000,19.90471925981034,0.014058944683886637,11045,11045,Mat_YuiKimura.001_t_sshair01_bc.bmp,11045
+WarriorGirl,full,0.85,fwd,100000,19.312111898973882,0.014774848181472813,10712,10712,Mat_YuiKimura.001_t_sshair01_bc.bmp,10712
+WarriorGirl,full,0.85,rev,100000,19.459878596538136,0.01480484877725538,10794,10794,Mat_YuiKimura.001_t_sshair01_bc.bmp,10793

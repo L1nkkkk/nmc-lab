@@ -2,15 +2,30 @@
 
 从 NSC 15 的 `8c8462a9cf1aeefd34616b05655452a573d680e6` 分支。NSC 15 的原始结果和入口保留供复查。本轮用这里的入口，避免旧扩展的代理打分、旧 texel 投影器和内存拼包路径。先读 [云端校验记录](VALIDATION.md)，本地运行用 [Agent 执行说明](AGENT.md)。
 
+## 相机修复后的复测
+
+[本地首次预检](../../docs/nsc16-report.md)被 WarriorGirl 的旧机位阻断。[相机复核记录](CAMERAS.md)给出原始复现、修复和 4K 逐视角测量。NSC16 的正式渲染、CPU 预览和 4K 复核统一由 `views16.py` 提供机位及光照。相机协议为 `nsc16-views-v2`。有参考的评估逐项校验视角顺序、整帧和 ROI，不允许少测一项。无源验证依旧只画正面，用于检查解码与开关。
+
+已有上次出错的 WarriorGirl 完整包时，可直接使用新工作树做一次最小复测。下面的变量依次对应 CUDA Python、旧工作树中的包、校验过的 ready 目录、库和一个新的单包输出目录。无需先重训。
+
+~~~powershell
+& $py experiments/nsc16/verify16.py --file $archive --ready $ready --lib $lib --out $replay --device cuda --formal --reps 32
+if ($LASTEXITCODE -ne 0) { throw 'single archive failed' }
+~~~
+
+用 CPU 和软件 OpenGL 复核时把最后的 `--device cuda --formal --reps 32` 换为 `--device cpu --camera-audit`。它执行相同 3840×2160 视角、原生纹理、颜色通道、三姿势几何评价和 quality 函数，不出具 GPU 回执。结果写入 `camera_quality`，`formal` 为 false，`gate` 为空。不能与预览缩图、GPU 计时或正式标志组合。完整贴图在软件 GL 中也占用系统内存。
+
+若机位有效性检查失败，查看对应目录的 `view-diagnostics.json`，其中逐帧记录参考与解码前景、交集像素数、相机、灯光、裁切和局部交集。单包成功后仍需在全新目录执行完整 check。
+
 ## Windows 与 RTX 5060 Ti 16 GB
 
 建议用已有 NSC 14/15 的 x64 Python 3.10+、支持 Blackwell 的 CUDA 版 PyTorch 和 NVIDIA OpenGL 4.3+。沿用现有 meshoptimizer.dll，需导出 meshopt_simplifyWithAttributes。依赖包括 NumPy、SciPy、Pillow、libigl、moderngl、ispc_texcomp、texture2ddecoder、zstandard。用已配置的 VS x64 开发者命令行或 x64 g++ 编译 match16.cpp。不需要 nvcc 编译这个匹配器。预留至少 15 GiB 空间，额外下载的源资产另计。通过 GL 和 CUDA 实际查询适配器，并分别检查着色器和矩阵运算。
 
-以下 PowerShell 例子在新工作树根目录执行。`$py` 指向已有 CUDA 环境，`$old` 指向旧仓库，`$out` 首次使用空目录。可以用 `--ready` 和 `--lib` 分别显式指定源 GLB 目录和库。默认从旧仓库 data/nsc13/ready 和 runs/nsc*/bin 或 build 中查找。库候选有多个时自动取最近修改的一个，优先显式指定经过验证的文件。
+以下 PowerShell 例子在新工作树根目录执行。`$py` 指向已有 CUDA 环境，`$ready` 指向已核验的 GLB 目录，`$lib` 指向 meshoptimizer.dll，`$out` 首次使用空目录。也可以使用 `--reuse <旧仓库>` 从旧仓库 data/nsc13/ready 和 runs/nsc*/bin 或 build 中查找。库候选有多个时自动取最近修改的一个，优先显式指定经过验证的文件。
 
 ~~~powershell
 $entry = Join-Path (Get-Location) 'experiments\nsc16'
-$common = @('--reuse', $old, '--out', $out, '--device', 'cuda')
+$common = @('--ready', $ready, '--lib', $lib, '--out', $out, '--device', 'cuda')
 & $py "$entry\run16.py" check @common
 if ($LASTEXITCODE -ne 0) { throw 'check failed' }
 $gate = Get-Content -Raw "$out\gate.json" | ConvertFrom-Json
@@ -45,4 +60,4 @@ if ($LASTEXITCODE -ne 0) { throw 'summary rejected' }
 - Whirlwind、SWAT、WarriorGirl 跑七组。Beast、FireDragon 的云端样本未测得多使用点冲突梯度，只跑 S、J、B。合计 54 个正式作业。程序如实记录硬件检查和质量是否达标，两者独立。即使预检几何不达标也允许开展研究性训练。每一项落盘、再解码、独立评价。summary16.py 排除未完成项，只对同资产同种子同采样集的已完成作业做差。metrics.csv 的 smoke_3_steps 只用于诊断。需要看实际字节差和画质变化，不能把每组都叫作等码率或胜出。
 - 本轮没有集成 NVIDIA RTXNTC、移动设备、泛化到新资产的冻结权重或完整 PBR 变码率搜索。它验证给定材质后端上的几何、重烘焙和联合学习前提。要得出相对传统几何加 RTXNTC 的结论，仍需原生 SDK、同源完整材质、同预算和同画质曲线。
 
-Linux CPU 可用 `python experiments/nsc16/run16.py check --device cpu --out <新目录> --ready <ready> --lib <libmeshoptimizer.so>` 复核。需要 EGL 和支持 GL 4.3 的软件或硬件实现。仅检查小图通路，返回 CPU_ONLY。图像输出受限于 384×256，贴图预览最长边 512，原分辨率重烘焙和按物理地址采样不受此上限影响。CPU 回执不能启动正式训练。
+Linux CPU 可用 `python experiments/nsc16/run16.py check --device cpu --out <新目录> --ready <ready> --lib <libmeshoptimizer.so>` 复核。需要 EGL 和支持 GL 4.3 的软件或硬件实现。该命令按完整机位清单检查预览通路，返回 CPU_ONLY。图像输出受限于 384×256，贴图预览最长边 512，原分辨率重烘焙和按物理地址采样不受此上限影响。CPU 回执不能启动正式训练。

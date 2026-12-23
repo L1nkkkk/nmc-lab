@@ -3,7 +3,9 @@ from common16 import *
 import unittest, tempfile, zipfile
 import match16 as U
 import bundle16 as B
-from verify16 import quality,albedo
+from verify16 import quality,albedo,inspect as verify_archive
+import views16 as views
+import render14 as R
 from allocate16 import schedule
 
 def planes(copies):
@@ -75,6 +77,49 @@ class Contracts(unittest.TestCase):
         with self.assertRaises(ValueError):quality([dict(row,iou=np.nan)],p,0,.0625)
         a=np.full((2,1,4),128,'u1');b=a.copy();b[0,:,:3]+=10;b[1,:,:3]-=10
         self.assertEqual(albedo(a,b),10.)
+    def test_warrior_rig_is_fixed_and_complete(self):
+        keys=('front_full','face_armor','sting_glove','leg_armor','cover','back_3q')
+        self.assertEqual(views.keys('WarriorGirl'),keys)
+        plan=views.plan('WarriorGirl',[])
+        self.assertEqual(tuple(plan),keys)
+        self.assertEqual(plan['leg_armor'][1],'grazing_rim')
+        # World-space landmarks from the checked GLB at pose .25. The cover is
+        # spatially detached and must not determine any of the body cameras.
+        targets={'front_full':[(-38,452,0),(36,8,54)],
+                 'back_3q':[(-38,452,0),(36,8,54)],
+                 'face_armor':[(-30,417,23)],'leg_armor':[(28,217,3)],
+                 'sting_glove':[(-98,288,5)],'cover':[(128,1940,25)]}
+        for key,((eye,center,fov),_) in plan.items():
+            mv=R.PR._look_at(eye,center,np.array([0,1,0],'f4'))
+            projection=R.PR._perspective(fov,16/9,.1,10000)
+            for p in targets[key]:
+                point=projection @ mv @ np.array([*p,1])
+                self.assertGreater(point[3],0)
+                self.assertLess(max(abs(point[:2]))/point[3],.99,key)
+        self.assertEqual(sum(len(views.keys(k)) for k in ASSETS),24)
+    def test_cannot_omit_or_duplicate_a_camera(self):
+        rows=[dict(view=k,valid=True,roi_valid=True,albedo_mae_u8=0.) for k in views.keys('WarriorGirl')]
+        views.check_rows(rows,'WarriorGirl')
+        for broken in (rows[:-1],rows[:3]+[rows[0]]+rows[4:]):
+            with self.assertRaises(ValueError):views.check_rows(broken,'WarriorGirl')
+    def test_valid_roi_cannot_excuse_blank_frame(self):
+        # A detailed 16x16 fragment is only 0.39% of the image.
+        a=np.zeros((256,256,4),'u1')
+        a[-16:,:16,3]=255
+        a[-16:,:16:2,:3]=255
+        sel=a[-32:,:32]
+        r=dict(view='old_leg',roi_valid=R.metrics(sel,sel)['valid'],albedo_mae_u8=0.,
+               **views.counts(a,a),**R.metrics(a,a))
+        self.assertTrue(r['roi_valid'])
+        self.assertFalse(r['valid'])
+        with self.assertRaisesRegex(ValueError,'old_leg.*shared_px=256'):
+            quality([r],[dict(reversed=0,degenerate=0,p99=0,angle=0)],0,.1)
+        with self.assertRaises(ValueError):views.check_rows([dict(r,valid=True,roi_valid=False)])
+    def test_cpu_camera_audit_is_not_a_gpu_gate(self):
+        for opts in (dict(device='cpu',formal=True,reps=32),
+                     dict(device='cpu',camera_audit=True,cap=512),
+                     dict(device='cuda',camera_audit=True,formal=True,reps=32)):
+            with self.assertRaises(ValueError):verify_archive(None,None,out=None,ready=Path('.'),**opts)
     def test_missing_frames_and_corruption(self):
         with tempfile.TemporaryDirectory() as d:
             d=Path(d)

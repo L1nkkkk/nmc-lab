@@ -7,6 +7,7 @@ import fit16 as F
 import allocate16 as A
 import bundle16 as B
 from verify16 import renderer
+import views16 as views
 
 MAIN=('Whirlwind-4K','Beast')
 CONTROLS=('full','direct25','disp8','rebake')
@@ -49,12 +50,13 @@ def run_verify(a,archive,out,reference,formal):
     worker(a,out/'decode.log',*args)
     obs=read(out/'verified.json')
     require(obs['archive_sha']==S.sha(archive) and obs['archive_B']==archive.stat().st_size,'archive identity')
-    require(obs['formal']==formal and obs['device']==a.device,'wrong mode')
+    require(obs['formal']==formal and obs['device']==a.device and not obs['camera_audit']
+            and obs['protocol']==views.PROTOCOL,'wrong mode or camera protocol')
     if reference:
-        require(obs['lost']==0 and obs['poses'] and obs['views'] and
-                all(r['valid'] and r['roi_valid'] and r['albedo_mae_u8']>=0 for r in obs['views']),'unusable reference')
+        require(obs['lost']==0 and obs['poses'] and obs['views'],'unusable reference')
+        views.check_rows(obs['views'], obs['asset'])
         if formal:
-            require(obs['size']==[3840,2160] and len(obs['poses'])==3 and obs['preview_cap']==0
+            require(tuple(obs['size'])==views.SIZE and len(obs['poses'])==3 and obs['preview_cap']==0
                     and obs['warm_draw']['reps']==32 and obs['gate'] is not None,'incomplete 4K measurements')
     return obs
 
